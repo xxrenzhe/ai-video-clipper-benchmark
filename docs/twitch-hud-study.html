@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why AI Auto-Crop Breaks Gaming Streams and Podcasts — And the 3 Vertical Layouts That Fix It</title>
+  <meta name="description" content="How face-tracking 9:16 auto-crop destroys Twitch HUDs, co-host podcast reactions, and screen shares, plus reproducible FFmpeg layouts and browser-based free clipping workflows.">
+  <link rel="canonical" href="https://xxrenzhe.github.io/ai-video-clipper-benchmark/twitch-hud-study.html">
+</head>
+<body>
+<article>
+  <h1>Why AI Auto-Crop Breaks Gaming Streams and Podcasts — And the 3 Vertical Layouts That Fix It</h1>
+
+  <p>Most creators assume that turning a 16:9 Twitch VOD, two-host podcast, or YouTube tutorial into a 9:16 short is a transcript problem: find a punchy 45-second hook, add captions, and hit export. In practice, retention collapses before the second sentence for a purely geometric reason: default face-tracking auto-crop throws away roughly two-thirds of the horizontal frame.</p>
+
+  <p>A standard 1920x1080 widescreen frame cropped vertically to 9:16 keeps only a 607-pixel horizontal slice. For a single talking head in a studio, that slice is fine. For a Twitch broadcast, a competitive game match, a side-by-side podcast desk, or a software walkthrough, that slice deletes the exact visual context that makes the moment funny or understandable.</p>
+
+  <h2>Where Default Center-Crop and Face-Tracking Fail</h2>
+
+  <p>Across real 2026 short-form workflows, three creator categories run into the same framing defects repeatedly:</p>
+
+  <ul>
+    <li><strong>Twitch and gaming streams:</strong> Kill feeds sit in the top-right corner, health bars and ammo counters sit at the bottom edges, minimaps sit in the corners, and the streamer's webcam sits in a corner box. Face-tracking either locks onto the tiny webcam (blurring it to full screen and hiding the gameplay) or centers the gameplay (hiding both the reaction and the HUD).</li>
+    <li><strong>Two-host and panel podcasts:</strong> When two speakers sit on opposite sides of a wide camera shot, active-speaker cropping ping-pongs back and forth every two seconds, hiding the silent co-host's facial reaction—which is often the actual comedic beat viewers replay.</li>
+    <li><strong>Tutorials, product demos, and clip-farming edits:</strong> Any clip containing slides, charts, chat overlays, or browser UI loses the left and right columns under center-crop, leaving viewers reading half-words with no context.</li>
+  </ul>
+
+  <h2>The 3 Vertical 9:16 Layouts That Keep Context Intact</h2>
+
+  <p>Instead of forcing every source video through a single speaker-crop pipeline, high-retention clippers match the 9:16 layout to the source geometry:</p>
+
+  <ul>
+    <li><strong>1. Facecam Split (best for Twitch VODs and live gaming reactions):</strong> Stacks the streamer's webcam box in the top 40% of the vertical frame (1080x768) and keeps the gameplay canvas in the bottom 60% (1080x1152). Viewers see both the clutch play and the facecam reaction simultaneously without artificial camera cuts.</li>
+    <li><strong>2. Title Bar Full-Frame (best for two-host podcasts, HUD-heavy gameplay, and tutorials):</strong> Preserves 100% of the original 16:9 widescreen image in the center of the 1080x1920 vertical canvas. The dark band above holds a crisp 1–2 line hook title, and the band below holds burned-in captions so subtitles never cover the gameplay HUD or slide text.</li>
+    <li><strong>3. Blur Fill Full-Frame (best for cinematic clips and screen shares):</strong> Keeps the full 16:9 frame centered while filling the top and bottom vertical bars with a soft Gaussian-blurred expansion of the same video, avoiding hard black letterbox edges on TikTok and Instagram Reels.</li>
+  </ul>
+
+  <h2>Reproducing All 3 Layouts Locally With FFmpeg (MIT Script)</h2>
+
+  <p>For technical creators and developers who prefer a local CLI pipeline, we published a standalone MIT-licensed Bash and FFmpeg script (<a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark/blob/main/scripts/twitch_facecam_split.sh">twitch_facecam_split.sh</a>) inside our open-source <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark">AI Video Clipper Benchmark repository</a>.</p>
+
+  <p>A key practical trick for multi-hour Twitch VODs is combining <code>yt-dlp --download-sections</code> with FFmpeg so you pull only the 10-to-15-minute highlight window rather than downloading a 15 GB broadcast before cutting a single 40-second short. Once the slice is saved, one command switches cleanly between <code>facecam-split</code>, <code>title-bar</code>, and <code>blur-fill</code> at 1080x1920 with <code>+faststart</code> enabled for instant mobile playback.</p>
+
+  <h2>Browser-Based Workflow Without Local Installs or GPU Rendering</h2>
+
+  <p>Many clippers edit from Chromebooks, thin laptops, or mobile browsers where installing FFmpeg and rendering 1080p vertical exports locally is impractical—or they want AI speech ranking to surface the strongest hooks inside a 4-hour broadcast before downloading anything.</p>
+
+  <p>In our <a href="https://xxrenzhe.github.io/ai-video-clipper-benchmark/">2026 Free AI Video Clipper Benchmark</a>, <a href="https://freeaiclipper.com/twitch-clip-maker">ClipReap's Twitch Clip Maker</a> stood out specifically because it offers full-frame Title Bar, Blur Fill, and Facecam Split layouts directly in the browser without requiring sign-up for your first daily run (up to 15 minutes selected from a longer YouTube video, Twitch VOD, or uploaded file).</p>
+
+  <ul>
+    <li><strong>Twitch VOD clipping:</strong> Paste a Twitch past broadcast URL into the <a href="https://freeaiclipper.com/twitch-clip-maker">Twitch Clip Maker</a>, pick up to 15 minutes from a longer stream, and preview ranked clips with captions without installing desktop software.</li>
+    <li><strong>Multi-host podcast episodes:</strong> Use the <a href="https://freeaiclipper.com/podcast-clip-maker">Podcast Clip Maker</a> in Title Bar or Blur Fill mode so both speakers and their reactions remain visible throughout the entire clip.</li>
+    <li><strong>Zero-install browser testing:</strong> Creators comparing <a href="https://freeaiclipper.com/free-clipping-software">free clipping software</a> or evaluating a <a href="https://freeaiclipper.com/opus-clip-alternative">free Opus Clip alternative</a> can test one video a day without creating an account, then switch to pay-as-you-go minute packs (starting at $4.99 for 30 minutes that never expire) only when they need watermark-free 1080p exports.</li>
+  </ul>
+
+  <h2>Checklist Before Publishing Vertical Gaming or Podcast Clips</h2>
+
+  <ul>
+    <li>Check the first 2 seconds with sound muted: does the top hook title explain the stakes immediately?</li>
+    <li>Verify caption placement against TikTok, Reels, and YouTube Shorts bottom UI overlays so text never collides with channel handles or descriptions.</li>
+    <li>Watch for Twitch DMCA muted segments—any AI clipper relies on spoken audio to rank highlights, so select a time range with active commentary.</li>
+    <li>Keep full-frame Title Bar or Blur Fill active whenever two hosts, chat overlays, or corner game HUDs carry part of the joke.</li>
+  </ul>
+
+  <p>All benchmark tables, methodology notes, and open-source FFmpeg scripts are publicly maintained in the <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark">xxrenzhe/ai-video-clipper-benchmark</a> repository.</p>
+</article>
+</body>
+</html>
