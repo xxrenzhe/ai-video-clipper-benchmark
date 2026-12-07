@@ -1,0 +1,7 @@
+tool,url,tested_date,signup_required_to_clip,default_layout,preserves_slides,free_tier_download,one_time_pack_usd,pro_yearly_usd_per_hr
+ClipReap,https://freeaiclipper.com/,2026-11-26,No,Title bar (full 16:9),Yes,Yes (top pick #1 720p moving mark),4.99 (30m) / 9.90 (90m),2.75
+Opus Clip,https://www.opus.pro/,2026-11-25,Yes,Center crop / active speaker,Partial,Yes (60 credits/mo watermark 3d expiry),None (subscription only),2.90
+Vizard.ai,https://vizard.ai/,2026-11-25,No (save requires signup),Center crop,Partial,Yes (60 min/mo corner watermark),None (subscription only),N/A
+Choppity,https://www.choppity.com/,2026-11-25,Yes,Auto face / crop,Partial,Limited trial,None (subscription only),8.00
+Klap,https://klap.app/,2026-11-25,Yes,Center crop,No,No (upgrade required to download),None (subscription only),N/A
+OpenShorts,https://openshorts.app/,2026-12-02,Yes (cloud),Center crop,Partial,Yes (20 min/mo watermark),9.00 (60m),N/A

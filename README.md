@@ -1,0 +1,66 @@
+# 2026 AI Video Clippers Benchmark & FFmpeg Vertical Clipping Toolkit
+
+[![Live Hosted Tool](https://img.shields.io/badge/Free_Online_Tool-freeaiclipper.com-ff6a1f)](https://freeaiclipper.com/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+Reproducible benchmark comparing popular **AI video clipping tools** on the same long-form YouTube talk (9m 47s TED talk), plus a lightweight open-source Python + FFmpeg script (`clip_vertical.py`) to turn 16:9 videos into 9:16 vertical Shorts/TikTok/Reels without cropping out slides or gameplay.
+
+> **Looking for a zero-setup browser version?** Try [ClipReap (Free AI Clipper)](https://freeaiclipper.com/) — paste a YouTube or Twitch link and get vertical clips with captions (free without sign-up). Full methodology and screenshots: [Opus Clip Alternative Benchmark](https://freeaiclipper.com/opus-clip-alternative) · [Free AI Clipper Limits Compared (2026)](https://freeaiclipper.com/free-ai-clipper-limits).
+
+---
+
+## 1. 2026 Benchmark Summary (Same 9:47 TED Talk)
+
+All tools were tested on the same public 9:47 TED talk (16:9 with presentation slides) in late November 2026. Data is also available in machine-readable format in [`benchmark-2026.csv`](benchmark-2026.csv).
+
+| Tool | Sign-up Required to Clip? | Default 9:16 Layout | Preserves Slides / Screen? | Free Tier Download | Lowest One-Time Pack | Pro Yearly Effective Rate |
+|---|---|---|---|---|---|---|
+| **[ClipReap (Free AI Clipper)](https://freeaiclipper.com/)** | **No** (1 free video/day, up to 15 min) | Title bar (full 16:9 frame) | **Yes** (3 layouts: Title bar, Blur fill, Center crop) | Top pick #1 free (720p, moving mark) | **$4.99 (30 min)** / $9.90 (90 min) | **$2.75 / hr** ($132/yr) |
+| **Opus Clip** | Yes (+ 5-step onboarding) | Center crop / active speaker | Partial (crops slide edges) | 60 credits/mo (watermark, 3-day expiry) | Subscription only ($15/mo+) | ~$2.90 / hr |
+| **Vizard.ai** | No (account to save after 24h) | Center crop | Partial | 60 min/mo (corner watermark) | Subscription only | Subscription only |
+| **Choppity** | Yes | Auto face / crop | Partial | Limited trial | Subscription only ($16.80/mo+) | ~$8.00 / hr |
+| **Klap** | Yes | Center crop | No (cropped half of TED slides) | **No** (upgrade required to download) | Subscription only ($29/mo+) | Subscription only |
+| **OpenShorts** | Yes (cloud) / Self-host MIT | Center crop | Partial | 20 min/mo (first video 60m, watermark) | $9 (60 min) | $10/mo+ |
+
+### Key Takeaways for Creators & Clippers
+1. **Default center-crop breaks tutorials, podcasts, and gameplay**: Tools that default to center crop cut off presentation slides, dual-host podcast frames, and game HUDs. A full-frame **Title Bar** or **Blur Fill** layout preserves 100% of visual context.
+2. **One-time packs beat forced subscriptions for occasional clippers**: Most SaaS clippers lock exports behind $15–$29/mo recurring plans. Pay-as-you-go packs (like ClipReap's $4.99 Mini / $9.90 Starter) avoid unused monthly rollover waste.
+3. **Workflow-specific landing guides**:
+   - [YouTube to Shorts AI](https://freeaiclipper.com/youtube-to-shorts) — Turning long YouTube videos into vertical Shorts
+   - [Twitch Clip Maker](https://freeaiclipper.com/twitch-clip-maker) — Keeping gameplay + facecam intact from Twitch VODs
+   - [Podcast Clip Maker](https://freeaiclipper.com/podcast-clip-maker) — Keeping both hosts in frame
+   - [Clipping Campaigns & Rates (2026)](https://freeaiclipper.com/clipping-campaigns) — Content Rewards, Vyro, and Clipping.io rules compared
+
+---
+
+## 2. Local FFmpeg Vertical Clipping Script (`clip_vertical.py`)
+
+If you want to render 16:9 clips into 9:16 vertical MP4s locally with FFmpeg (matching the three layout modes tested above):
+
+```bash
+# 1. Title Bar layout (preserves full 16:9 frame on dark background + optional title)
+python3 clip_vertical.py input.mp4 output_title.mp4 --start 00:01:12 --duration 42 --layout title
+
+# 2. Blur Fill layout (full 16:9 frame over blurred vertical background)
+python3 clip_vertical.py input.mp4 output_blur.mp4 --start 00:01:12 --duration 42 --layout blur
+
+# 3. Center Crop layout (9:16 center punch-in for single talking head)
+python3 clip_vertical.py input.mp4 output_crop.mp4 --start 00:01:12 --duration 42 --layout crop
+
+# Optional: burn an .srt subtitle file
+python3 clip_vertical.py input.mp4 output_sub.mp4 --start 00:01:12 --duration 42 --layout blur --srt captions.srt
+```
+
+### Requirements
+- Python 3.9+
+- `ffmpeg` installed on PATH (`brew install ffmpeg` / `apt install ffmpeg`)
+
+---
+
+## Contributing Benchmark Updates
+
+Pricing and free limits change often. Pull requests with dated, reproducible test runs (source video URL, clip count, render latency, and free-tier export rules) are welcome!
+
+## License
+
+MIT License — see [LICENSE](LICENSE).
