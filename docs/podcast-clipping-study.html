@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Turn Two-Host Podcasts Into 9:16 Shorts Without Cutting Out Co-Host Reactions</title>
+  <meta name="description" content="Why active-speaker face-tracking fails on two-host and remote split-screen podcasts, plus MIT FFmpeg stacked-host scripts with -14 LUFS loudness normalization and free browser workflows.">
+  <link rel="canonical" href="https://xxrenzhe.github.io/ai-video-clipper-benchmark/podcast-clipping-study.html">
+</head>
+<body>
+<article>
+  <h1>How to Turn Two-Host Podcasts Into 9:16 Shorts Without Cutting Out Co-Host Reactions</h1>
+
+  <p>Watch any viral two-host podcast clip on YouTube Shorts, TikTok, or Instagram Reels and pay attention to where your eyes go during the punchline. Half the time, you are not watching the speaker—you are watching the co-host freeze, laugh, or shake their head across the desk.</p>
+
+  <p>Default AI active-speaker face-tracking destroys that dynamic. Whenever Speaker A talks, the crop locks tightly onto Speaker A and hides Speaker B completely. When Speaker B interjects for half a second, the camera violently jumps across the room, creating exhausting ping-pong cuts that kill watch time on mobile.</p>
+
+  <h2>Two Vertical Layouts Built Specifically for Multi-Host Podcasts</h2>
+
+  <ul>
+    <li><strong>1. Stacked Split-Screen (best for remote Zoom/Riverside or symmetric two-camera setups):</strong> Splits the 16:9 horizontal frame down the center into two equal halves, scaling Host A into the top <code>1080x960</code> box and Host B into the bottom <code>1080x960</code> box. Both reactions stay live for every single frame.</li>
+    <li><strong>2. Title Bar Full-Frame (best for wide studio desks and 3+ person panels):</strong> Keeps 100% of the widescreen studio table centered in a <code>1080x1920</code> vertical canvas. The top band carries a 1-line topic hook and the bottom band holds word-by-word captions cleanly below the table so subtitles never cover gestures or on-screen graphics.</li>
+  </ul>
+
+  <h2>Don't Skip Loudness Normalization (-14 LUFS)</h2>
+
+  <p>Podcast audio is frequently mastered around -16 to -19 LUFS for headphones, which sounds noticeably quiet when sandwiched between loud TikTok or YouTube Shorts clips. Adding FFmpeg's EBU R128 filter (<code>-af loudnorm=I=-14:TP=-1.5:LRA=11</code>) during vertical export brings conversational voices to the exact mobile loudness target without clipping laughter peaks.</p>
+
+  <h2>Reproducible MIT FFmpeg Script for Stacked Hosts &amp; Full-Frame</h2>
+
+  <p>We added a ready-to-run MIT script (<a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark/blob/main/scripts/podcast_dual_host.sh">podcast_dual_host.sh</a>) to the open-source <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark">AI Video Clipper Benchmark repository</a>. One command exports <code>stacked-hosts</code>, <code>title-bar</code>, or <code>blur-fill</code> at 1080x1920 with normalized -14 LUFS AAC audio and <code>+faststart</code> streaming metadata.</p>
+
+  <h2>Browser Workflow When You Don't Want to Scrub 90-Minute Episodes Manually</h2>
+
+  <p>FFmpeg handles framing and audio cleanly once you know the timestamps, but scrubbing a 90-minute podcast episode to locate 5 self-contained 45-second exchanges is still the slowest bottleneck.</p>
+
+  <p>For podcasters who want automated moment ranking without losing co-host framing—or without paying a recurring monthly subscription just to clip one weekly episode—we tested <a href="https://freeaiclipper.com/podcast-clip-maker">ClipReap's Podcast Clip Maker</a> alongside four competing clippers in our <a href="https://xxrenzhe.github.io/ai-video-clipper-benchmark/">2026 AI Video Clipper Benchmark</a>:</p>
+
+  <ul>
+    <li><strong>Full-frame podcast preservation:</strong> Title Bar and Blur Fill keep both hosts and panel reactions intact without active-speaker jump cuts.</li>
+    <li><strong>No sign-up daily test:</strong> Paste a YouTube podcast URL into the <a href="https://freeaiclipper.com/youtube-clip-maker">YouTube Clip Maker</a> or <a href="https://freeaiclipper.com/podcast-clip-maker">Podcast Clip Maker</a> to test up to 15 minutes free per day before creating an account.</li>
+    <li><strong>Pay-as-you-go episode math:</strong> Instead of locking into a $29/mo subscription, a single $9.90 Starter Pack (90 never-expiring minutes) covers a full 60-minute episode at 1080p with no watermark and leaves 30 minutes for the next show—making it a practical <a href="https://freeaiclipper.com/opus-clip-alternative">free Opus Clip alternative</a> and <a href="https://freeaiclipper.com/free-clipping-software">free clipping software</a> option for weekly creators.</li>
+  </ul>
+
+  <p>Explore the full open-source benchmark CSV, FFmpeg scripts, and methodology on <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark">GitHub</a>.</p>
+</article>
+</body>
+</html>
