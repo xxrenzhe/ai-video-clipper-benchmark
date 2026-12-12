@@ -15,7 +15,7 @@ All tools were tested on the same public 9:47 TED talk (16:9 with presentation s
 
 | Tool | Sign-up Required to Clip? | Default 9:16 Layout | Preserves Slides / Screen? | Free Tier Download | Lowest One-Time Pack | Pro Yearly Effective Rate |
 |---|---|---|---|---|---|---|
-| **[ClipReap (Free AI Clipper)](https://freeaiclipper.com/)** | **No** (1 free video/day, up to 15 min) | Title bar (full 16:9 frame) | **Yes** (3 layouts: Title bar, Blur fill, Center crop) | Top pick #1 free (720p, moving mark) | **$4.99 (30 min)** / $9.90 (90 min) | **$2.75 / hr** ($132/yr) |
+| **[ClipReap (Free AI Clipper)](https://freeaiclipper.com/)** | **No** (1 free video/day, up to 15 min) | Title bar (full 16:9 frame) | **Yes** (3 layouts: Title bar, Blur fill, Center crop) | One clip you pick saves free (720p, moving mark, kept 7d) | **$4.99 (60 min)** / $9.90 (180 min) | **$1.38 / hr** ($132/yr, 5,760 min) |
 | **Opus Clip** | Yes (+ 5-step onboarding) | Center crop / active speaker | Partial (crops slide edges) | 60 credits/mo (watermark, 3-day expiry) | Subscription only ($15/mo+) | ~$2.90 / hr |
 | **Vizard.ai** | No (account to save after 24h) | Center crop | Partial | 60 min/mo (corner watermark) | Subscription only | Subscription only |
 | **Choppity** | Yes | Auto face / crop | Partial | Limited trial | Subscription only ($16.80/mo+) | ~$8.00 / hr |
@@ -24,9 +24,10 @@ All tools were tested on the same public 9:47 TED talk (16:9 with presentation s
 
 ### Key Takeaways for Creators & Clippers
 1. **Default center-crop breaks tutorials, podcasts, and gameplay**: Tools that default to center crop cut off presentation slides, dual-host podcast frames, and game HUDs. A full-frame **Title Bar** or **Blur Fill** layout preserves 100% of visual context.
-2. **One-time packs beat forced subscriptions for occasional clippers**: Most SaaS clippers lock exports behind $15–$29/mo recurring plans. Pay-as-you-go packs (like ClipReap's $4.99 Mini / $9.90 Starter) avoid unused monthly rollover waste.
+2. **One-time packs beat forced subscriptions for occasional clippers**: Most SaaS clippers lock exports behind $15–$29/mo recurring plans. Pay-as-you-go packs (like ClipReap's $4.99 Mini for 60 min / $9.90 Starter for 180 min, never expiring) avoid unused monthly rollover waste.
 3. **Workflow-specific landing guides**:
    - [YouTube to Shorts AI](https://freeaiclipper.com/youtube-to-shorts) — Turning long YouTube videos into vertical Shorts
+   - [AI Stream Clipper](https://freeaiclipper.com/stream-clipper) — Clipping Twitch, Kick, and YouTube live streams & VOD replays
    - [Twitch Clip Maker](https://freeaiclipper.com/twitch-clip-maker) — Keeping gameplay + facecam intact from Twitch VODs
    - [Podcast Clip Maker](https://freeaiclipper.com/podcast-clip-maker) — Keeping both hosts in frame
    - [Clipping Campaigns & Rates (2026)](https://freeaiclipper.com/clipping-campaigns) — Content Rewards, Vyro, and Clipping.io rules compared
@@ -50,6 +51,10 @@ python3 clip_vertical.py input.mp4 output_crop.mp4 --start 00:01:12 --duration 4
 # Optional: burn an .srt subtitle file
 python3 clip_vertical.py input.mp4 output_sub.mp4 --start 00:01:12 --duration 42 --layout blur --srt captions.srt
 ```
+
+### Additional Production Shell Recipes (`scripts/`)
+- [`scripts/podcast_dual_host.sh`](scripts/podcast_dual_host.sh) — Two-host podcast 9:16 layouts (`stacked-hosts`, `title-bar`, `blur-fill`) with `-14 LUFS` loudness normalization and optional `--subs captions.srt` safe-zone subtitle burn-in.
+- [`scripts/twitch_facecam_split.sh`](scripts/twitch_facecam_split.sh) — Twitch/live-stream HUD-safe 9:16 split layout keeping webcam + full gameplay readable.
 
 ### Requirements
 - Python 3.9+
