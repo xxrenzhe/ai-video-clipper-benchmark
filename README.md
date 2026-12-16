@@ -31,6 +31,12 @@ All tools were tested on the same public 9:47 TED talk (16:9 with presentation s
    - [Twitch Clip Maker](https://freeaiclipper.com/twitch-clip-maker) — Keeping gameplay + facecam intact from Twitch VODs
    - [Podcast Clip Maker](https://freeaiclipper.com/podcast-clip-maker) — Keeping both hosts in frame
    - [Clipping Campaigns & Rates (2026)](https://freeaiclipper.com/clipping-campaigns) — Content Rewards, Vyro, and Clipping.io rules compared
+   - [Sermon Clip Maker](https://freeaiclipper.com/sermon-clip-maker) — Weekly church sermons without cropping scripture slides or paying monthly subscriptions
+   - [AI Gaming Clip Maker](https://freeaiclipper.com/ai-gaming-clip-maker) — Facecam split, HUD-safe vertical clips, and loudness-based highlights
+   - [YouTube to TikTok Converter](https://freeaiclipper.com/youtube-to-tiktok) · [AI Reel Generator (YouTube to Reels)](https://freeaiclipper.com/youtube-to-reels) — Direct 9:16 exports with safe-zone captions
+   - [Webinar & Zoom Recording to Shorts](https://freeaiclipper.com/webinar-to-shorts) · [Sports Highlight Video Maker](https://freeaiclipper.com/sports-highlight-maker)
+   - [Kick Clip Maker](https://freeaiclipper.com/kick-clip-maker) · [Pay-As-You-Go AI Video Clipper (No Subscription)](https://freeaiclipper.com/pay-as-you-go-ai-clipper)
+   - [CapCut AI Clipper Alternative](https://freeaiclipper.com/capcut-ai-clipper-alternative) · [Whop Clipping Tool](https://freeaiclipper.com/whop-clipping-tool)
 
 
 ---
