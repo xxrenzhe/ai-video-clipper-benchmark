@@ -8,6 +8,8 @@ Supports three layout modes used in the 2026 AI Video Clippers Benchmark:
 
 Hosted browser version with AI highlight selection & captions: https://freeaiclipper.com/
 """
+from __future__ import annotations
+
 import argparse
 import shutil
 import subprocess
