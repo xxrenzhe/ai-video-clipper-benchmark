@@ -32,6 +32,25 @@ All tools were tested on the same public 9:47 TED talk (16:9 with presentation s
    - [Podcast Clip Maker](https://freeaiclipper.com/podcast-clip-maker) — Keeping both hosts in frame
    - [Clipping Campaigns & Rates (2026)](https://freeaiclipper.com/clipping-campaigns) — Content Rewards, Vyro, and Clipping.io rules compared
 
+
+---
+
+## 1b. Commercial Weekly Production & Agency Studio Benchmark (December 2026)
+
+For weekly podcasters, YouTubers, and agencies shipping 20–100+ Shorts/month, one-off auto-clippers often require stacking extra paid tools (Descript for filler cutting, Frame.io for client review, manual Drive uploads). Below is how commercial studio workflows compare:
+
+| Studio / Platform | Entry / Weekly Tier | Cloud & RSS Ingest | Word-Level Filler Cutting + Clean SRT | Dual-Speaker 9:16 Split | White-Label Client Review |
+|---|---|---|---|---|---|
+| **[ClipReap Studio](https://clipreap.com/)** | **Creator /mo** (300 min) · **Studio /mo** (1,200 min) · **Agency /mo** (4,000 min, 5 seats) | **Drive, Dropbox, Zoom, Riverside, 4 GB upload, YouTube & Podcast RSS 2.0** | **Built-in 3-pane editor + live skip + remapped SRT** | **Native 9:16 Dual-Speaker Split** | **Built-in zero-login portal (Agency)** |
+| **Opus Clip** | Starter ~/mo · Pro ~/mo | Link-centric + upload | Caption trim | Auto speaker crop | External (Frame.io) |
+| **Vizard.ai** | Creator ~.50/mo+ | Link + upload | Transcript trim | Split layouts | External |
+| **Klap** | ~/mo (10 videos) · Pro ~/mo | Link + upload | Caption edit | Auto reframe | External |
+| **Descript** | Hobbyist/Creator/Business per-seat | Local/cloud project import | Full multi-track doc editor | Manual scene layout | Branded web share |
+
+Detailed 2026 workflow & pricing comparisons:
+- [Opus Clip Alternative (2026 Breakdown)](https://clipreap.com/opus-clip-alternative) · [Vizard AI Alternative](https://clipreap.com/vizard-alternative) · [Klap Alternative](https://clipreap.com/klap-alternative) · [Descript Alternative for Shorts](https://clipreap.com/descript-alternative-for-shorts)
+- [Podcast to Shorts (Dual-Speaker Split & Auto-RSS)](https://clipreap.com/podcast-to-shorts) · [3-Pane Transcript Video Editor](https://clipreap.com/transcript-video-editor) · [Agency Video Clipping & White-Label Review](https://clipreap.com/agency-video-clipping)
+
 ---
 
 ## 2. Local FFmpeg Vertical Clipping Script (`clip_vertical.py`)
