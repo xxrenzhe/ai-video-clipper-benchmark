@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Vertical Video Clipping Workflows: Sermons, Webinars, Gaming, Sports &amp; Pay-As-You-Go Cost Math</title>
+<meta name="description" content="Engineering guide to repurposing 16:9 church sermons, Zoom webinars, Kick/Twitch streams, and sports matches into 9:16 TikTok, Reels, and Shorts without cropping slides, scoreboards, or HUDs—plus 2026 pay-as-you-go vs subscription cost-per-hour math.">
+<link rel="canonical" href="https://xxrenzhe.github.io/ai-video-clipper-benchmark/vertical-clipping-workflows-2026.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="2026 Vertical Video Clipping Workflows: Sermons, Webinars, Gaming, Sports &amp; Pay-As-You-Go Cost Math">
+<meta property="og:description" content="Layout geometry, FFmpeg commands, and cost-per-hour math for turning long 16:9 sermons, webinars, gaming VODs, and sports matches into 9:16 vertical clips.">
+<meta property="og:url" content="https://xxrenzhe.github.io/ai-video-clipper-benchmark/vertical-clipping-workflows-2026.html">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "headline": "2026 Vertical Video Clipping Workflows: Sermons, Webinars, Gaming, Sports & Pay-As-You-Go Cost Math",
+  "description": "Engineering guide to repurposing 16:9 church sermons, Zoom webinars, Kick/Twitch streams, and sports matches into 9:16 TikTok, Reels, and Shorts without cropping slides, scoreboards, or HUDs—plus 2026 pay-as-you-go vs subscription cost-per-hour math.",
+  "datePublished": "2026-12-16",
+  "dateModified": "2026-12-16",
+  "author": {
+    "@type": "Organization",
+    "name": "AI Video Clipper Benchmark",
+    "url": "https://github.com/xxrenzhe/ai-video-clipper-benchmark"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "AI Video Clipper Benchmark",
+    "url": "https://xxrenzhe.github.io/ai-video-clipper-benchmark/"
+  },
+  "mainEntityOfPage": "https://xxrenzhe.github.io/ai-video-clipper-benchmark/vertical-clipping-workflows-2026.html",
+  "isPartOf": "https://xxrenzhe.github.io/ai-video-clipper-benchmark/"
+}
+</script>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 920px; margin: 40px auto; padding: 0 20px; color: #18181b; line-height: 1.68; }
+  h1 { font-size: 28px; line-height: 1.25; margin-bottom: 10px; }
+  h2 { font-size: 21px; margin-top: 34px; margin-bottom: 10px; border-bottom: 1px solid #e4e4e7; padding-bottom: 6px; }
+  h3 { font-size: 17px; margin-top: 22px; margin-bottom: 8px; }
+  .meta { color: #71717a; font-size: 14px; margin-bottom: 22px; }
+  .nav { font-size: 14px; margin-bottom: 18px; }
+  table { width: 100%; border-collapse: collapse; margin: 18px 0; font-size: 14px; }
+  th, td { border: 1px solid #e4e4e7; padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: #f4f4f5; font-weight: 600; }
+  pre { background: #f4f4f5; border: 1px solid #e4e4e7; border-radius: 8px; padding: 14px 16px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 13px; }
+  a { color: #ea5a10; text-decoration: none; font-weight: 500; }
+  a:hover { text-decoration: underline; }
+  .callout { background: #0f0f12; color: #fafafa; padding: 18px 22px; border-radius: 10px; margin: 22px 0; }
+  .callout a { color: #ff6a1f; }
+  .note { background: #fff7ed; border-left: 4px solid #ea5a10; padding: 12px 16px; margin: 16px 0; font-size: 14px; }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+<p class="nav"><a href="index.html">&larr; Back to 2026 AI Video Clippers Benchmark</a> &middot; <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark">GitHub Repository (MIT)</a></p>
+
+<article>
+<h1>2026 Vertical Video Clipping Workflows: Sermons, Webinars, Gaming, Sports &amp; Pay-As-You-Go Cost Math</h1>
+<p class="meta">Study #5 &middot; Updated December 16, 2026 &middot; Reproducible 9:16 layout patterns, FFmpeg commands, and 2026 per-hour pricing analysis.</p>
+
+<p>In Studies <a href="2026-study.html">#1</a> through <a href="ai-clipper-accuracy-study.html">#4</a>, we measured how face-tracking auto-crop affects TED talks, dual-host podcasts, and Twitch HUDs. Across 2026 creator workflows, however, the largest gap between generic AI clippers and real production teams shows up in <strong>vertical-specific formats</strong>: Sunday church sermons, B2B Zoom webinars, Kick and Twitch gaming VODs, full-pitch sports matches, high-turnaround Whop clipping campaigns, and occasional creators who refuse recurring subscriptions.</p>
+
+<p>Each format has a distinct geometric failure mode and audio structure. Applying one fixed 9:16 center-crop preset to all six formats causes cropped scripture lower-thirds, unreadable presentation slides, missing kill feeds, cut-off scorebugs, and wasted AI processing minutes on intro music or halftime breaks.</p>
+
+<div class="callout">
+  <strong>Benchmark Reference Implementation:</strong> All six workflows below can be tested directly in the browser without creating an account using <a href="https://freeaiclipper.com/">ClipReap (freeaiclipper.com)</a> (1 video/day up to 15 minutes free, 1 clip you pick saved free in 720p, full-frame Title Bar / Blur Fill / Facecam Split layouts) or reproduced locally with the MIT-licensed FFmpeg commands in this study.
+</div>
+
+<h2>1. Format-to-Layout Matrix (2026)</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Source Format</th>
+      <th>Primary Auto-Crop Failure</th>
+      <th>Recommended 9:16 Layout</th>
+      <th>Target Clip Window</th>
+      <th>Browser Workflow Guide</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Church Sermons</strong></td>
+      <td>Clips worship music; cuts off stage projection &amp; scripture lower-thirds</td>
+      <td>Title Bar (full 16:9) or Blur Fill</td>
+      <td>45&ndash;65s (sermon range only)</td>
+      <td><a href="https://freeaiclipper.com/sermon-clip-maker">AI Sermon Clip Maker</a></td>
+    </tr>
+    <tr>
+      <td><strong>Zoom / Teams Webinars</strong></td>
+      <td>Deletes slide bullet points, pricing tables, and UI demos</td>
+      <td>Title Bar (full 16:9)</td>
+      <td>40&ndash;60s (4 GB local upload)</td>
+      <td><a href="https://freeaiclipper.com/webinar-to-shorts">Webinar to Shorts</a></td>
+    </tr>
+    <tr>
+      <td><strong>Gaming &amp; Twitch / Kick VODs</strong></td>
+      <td>Hides either webcam reaction or corner kill feed / health HUD</td>
+      <td>Facecam Split (40/60) or Blur Fill</td>
+      <td>25&ndash;45s</td>
+      <td><a href="https://freeaiclipper.com/ai-gaming-clip-maker">AI Gaming Clip Maker</a> / <a href="https://freeaiclipper.com/kick-clip-maker">Kick Clip Maker</a></td>
+    </tr>
+    <tr>
+      <td><strong>Sports Matches</strong></td>
+      <td>Ball leaves narrow 607 px vertical slice; top-corner scorebug disappears</td>
+      <td>Blur Fill (full 16:9 wide frame)</td>
+      <td>35&ndash;55s highlight reel</td>
+      <td><a href="https://freeaiclipper.com/sports-highlight-maker">Sports Highlight Maker</a></td>
+    </tr>
+    <tr>
+      <td><strong>YouTube &rarr; TikTok / Reels</strong></td>
+      <td>Mobile share text fails URL paste; captions collide with right/bottom UI</td>
+      <td>Title Bar or 9:16 Fill + safe captions</td>
+      <td>30&ndash;55s</td>
+      <td><a href="https://freeaiclipper.com/youtube-to-tiktok">YouTube to TikTok</a> / <a href="https://freeaiclipper.com/youtube-to-reels">YouTube to Reels</a></td>
+    </tr>
+    <tr>
+      <td><strong>CapCut Fallback &amp; Clipping Bounties</strong></td>
+      <td>Desktop render lockups, paywalled exports, or slow turnaround on campaigns</td>
+      <td>Title Bar / Facecam Split</td>
+      <td>20&ndash;45s rapid batch</td>
+      <td><a href="https://freeaiclipper.com/capcut-ai-clipper-alternative">CapCut Alternative</a> / <a href="https://freeaiclipper.com/whop-clipping-tool">Whop Clipping Tool</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>2. Church Sermons: Skipping Worship Sets &amp; Preserving Scripture Graphics</h2>
+
+<p>A typical Sunday livestream runs 75 to 110 minutes: 25 minutes of worship music, announcements, a 35-to-45-minute sermon, and closing prayer. Feeding the entire broadcast into an automated clipper wastes paid minutes on song lyrics and often ranks upbeat band transitions as high-energy hooks.</p>
+
+<ul>
+  <li><strong>Trim to the teaching block first:</strong> Use From/To time-range selection (for example, <code>28:00</code> to <code>43:00</code>) before running transcription and highlight scoring so 100% of your minutes analyze spoken sermon content.</li>
+  <li><strong>Keep lower-third verses readable:</strong> Most church media teams burn Bible verse references across the bottom 15% of the 16:9 broadcast. Placing the full 16:9 frame inside a Title Bar canvas keeps lower-thirds uncropped while placing captions in the dedicated lower band.</li>
+  <li><strong>Complete thought boundaries:</strong> Church audiences share clips for clarity and encouragement, not abrupt jump-cuts. Aim for 45&ndash;65 seconds so each clip holds one complete illustration and takeaway.</li>
+</ul>
+
+<p>For volunteer media teams without Premiere or DaVinci templates, the dedicated <a href="https://freeaiclipper.com/sermon-clip-maker">Sermon Clip Maker</a> preset defaults to full-frame framing and 50-second pacing directly in a browser.</p>
+
+<h2>3. Zoom, Teams &amp; Riverside Webinars: Why Private 4 GB Uploads Beat URL-Only Clippers</h2>
+
+<p>B2B marketing teams rarely publish raw webinar recordings publicly before editing. URL-only clippers force teams to upload confidential recordings as Unlisted YouTube videos just to extract 3 social clips. Even worse, speaker-tracking auto-crop slices through 16:9 slide decks and screen-shared dashboards, leaving half-visible charts behind a zoomed-in presenter.</p>
+
+<ul>
+  <li><strong>Direct local upload (up to 4 GB):</strong> Upload the raw Zoom/Teams MP4 directly in the browser without publishing it to a third-party video host first.</li>
+  <li><strong>Preserve 100% of the slide width:</strong> Use Title Bar 9:16 layout so the entire 1920&times;1080 screen share stays readable on mobile screens, with a concise headline above and captions below.</li>
+  <li><strong>Reproducible FFmpeg command for webinar slide preservation:</strong></li>
+</ul>
+
+<pre><code>ffmpeg -i webinar_16x9.mp4 -ss 00:12:10 -t 50 \
+  -vf "scale=1080:-2,pad=1080:1920:0:(oh-ih)/2:color=#0f0f12" \
+  -c:v libx264 -crf 20 -preset medium -movflags +faststart \
+  -c:a aac -b:a 128k webinar_short_9x16.mp4</code></pre>
+
+<p>Teams turning product demos or customer panels into LinkedIn and YouTube Shorts can run this workflow directly in the <a href="https://freeaiclipper.com/webinar-to-shorts">Webinar to Shorts</a> tool with Title Bar preselected.</p>
+
+<h2>4. Gaming, Twitch &amp; Kick Streams: Facecam Split &amp; Honest Kick VOD Handling</h2>
+
+<p>In <a href="twitch-hud-study.html">Study #2</a> we documented why 607 px center-crop breaks FPS and MOBA HUDs. Two practical realities define 2026 gaming clipping:</p>
+
+<ul>
+  <li><strong>Facecam Split vs. Full-Frame Blur Fill:</strong> When a streamer uses a consistent corner webcam box, stacking the webcam in the top 40% and gameplay in the bottom 60% keeps both reaction and clutch play visible. For chaotic group overlays, VTubers, or multi-POV tournaments, full-frame Blur Fill avoids slicing off chat or squad health bars.</li>
+  <li><strong>Kick VOD workflow note (honest platform constraint):</strong> Unlike public YouTube videos and standard <a href="https://freeaiclipper.com/twitch-clip-maker">Twitch past broadcasts</a>, Kick stream URLs sit behind strict edge anti-bot rules that block server-side direct fetches on most web clippers. The reliable workflow is downloading the Kick VOD segment (or clipping from your local OBS recording) and uploading the MP4/MKV file (up to 4 GB) directly into the <a href="https://freeaiclipper.com/kick-clip-maker">Kick Clip Maker</a> or <a href="https://freeaiclipper.com/ai-gaming-clip-maker">AI Gaming Clip Maker</a>.</li>
+</ul>
+
+<h2>5. Sports Full-Match Highlight Reels: Keeping the Ball &amp; Scoreboard in Frame</h2>
+
+<p>Youth soccer, basketball, volleyball, pickleball, and combat sports recordings share one harsh geometric constraint: the camera sits high and wide so both players and trajectories stay visible. Standard AI face-tracking looks for a close-up face, fails, and locks onto a referee or sideline coach while the winning goal happens off-screen.</p>
+
+<p>Full-frame <strong>Blur Fill</strong> keeps the entire 16:9 field and corner scoreboard inside the vertical canvas while eliminating black bars for TikTok, Instagram Reels, and recruiter reels:</p>
+
+<pre><code>ffmpeg -i match_wide_16x9.mp4 -ss 00:41:05 -t 45 \
+  -filter_complex "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,gblur=sigma=24[bg];\
+  [0:v]scale=1080:-2[fg];[bg][fg]overlay=0:(H-h)/2" \
+  -c:v libx264 -crf 20 -preset medium -movflags +faststart \
+  -c:a aac -b:a 128k sports_reel_9x16.mp4</code></pre>
+
+<p>Coaches and athletes can run this full-frame layout without installing FFmpeg via the <a href="https://freeaiclipper.com/sports-highlight-maker">Sports Highlight Maker</a> preset.</p>
+
+<h2>6. YouTube to TikTok/Reels, CapCut Fallbacks &amp; Whop Clipping Campaigns</h2>
+
+<p>High-frequency short-form operators run into workflow friction that rarely appears in desktop-only benchmarks:</p>
+
+<ul>
+  <li><strong>Mobile share-text paste &amp; iPhone Photos saving:</strong> Sharing a link from the YouTube or TikTok mobile app often copies surrounding text alongside the URL (e.g., <code>Watch this clip https://youtu.be/...</code>). A resilient clipper extracts the clean URL automatically and uses the iOS Web Share Sheet so exported MP4s save straight into Apple Photos rather than disappearing inside Safari's Files folder. See the dedicated <a href="https://freeaiclipper.com/youtube-to-tiktok">YouTube to TikTok</a> and <a href="https://freeaiclipper.com/youtube-to-reels">YouTube to Reels</a> workflows.</li>
+  <li><strong>Zero-install fallback when CapCut paywalls or stalls:</strong> Creators hitting CapCut Pro export paywalls, region restrictions, or local GPU crashes on older laptops increasingly keep a browser-based <a href="https://freeaiclipper.com/capcut-ai-clipper-alternative">CapCut AI Clipper Alternative</a> on hand for quick transcript-ranked exports with burned-in captions.</li>
+  <li><strong>Whop / Content Rewards &amp; Vyro clipping bounties:</strong> Clippers competing for CPM payouts on Whop Content Rewards need fast first-hour turnaround after a podcast or stream drops, watermark-free 1080p MP4s, and zero monthly lock-in during slow campaign weeks. Compare campaign requirements in the <a href="https://freeaiclipper.com/whop-clipping-tool">Whop Clipping Tool</a> guide and our <a href="https://freeaiclipper.com/clipping-campaigns">Clipping Campaigns rate breakdown</a>.</li>
+</ul>
+
+<h2>7. Pay-As-You-Go vs. Monthly Subscriptions: 2026 Cost-Per-Hour Math</h2>
+
+<p>Most AI video clippers price exclusively via recurring monthly subscriptions whose unused minutes expire every 30 days. For churches clipping one Sunday sermon per week (~2.5 hrs/mo), B2B marketers clipping two webinars per month (~2 hrs/mo), or seasonal sports parents, expiring credits turn a "$15&ndash;$29/month" plan into $7&ndash;$15 per actual processed hour.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Usage Profile (Actual Hours / Month)</th>
+      <th>ClipReap Pay-As-You-Go Pack (Never Expires)</th>
+      <th>ClipReap Pro Yearly ($132/yr &middot; 5,760 min)</th>
+      <th>Typical Sub-Only Clipper ($19&ndash;$29/mo, Expires Monthly)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Occasional (1 hr / mo)</strong><br>1 sermon or 1 podcast</td>
+      <td><strong>$4.99</strong> (Mini 60 min &middot; $4.99/hr, 0 waste)</td>
+      <td>$11.00/mo ($11.00 effective/hr)</td>
+      <td>$19&ndash;$29/mo ($19&ndash;$29 effective/hr)</td>
+    </tr>
+    <tr>
+      <td><strong>Bi-weekly (3 hrs / mo)</strong><br>Webinars or weekly church stream</td>
+      <td><strong>$9.90</strong> (Starter 180 min &middot; $3.30/hr, rolls over)</td>
+      <td>$11.00/mo ($3.67 effective/hr)</td>
+      <td>$19&ndash;$29/mo ($6.33&ndash;$9.67 effective/hr)</td>
+    </tr>
+    <tr>
+      <td><strong>Active Creator (8 hrs / mo)</strong><br>Daily YouTube / Twitch / Whop</td>
+      <td>$26.40/mo (Starter packs)</td>
+      <td><strong>$11.00/mo</strong> (<strong>$1.38/hr</strong> full capacity)</td>
+      <td>$19&ndash;$29/mo ($2.38&ndash;$3.63/hr)</td>
+    </tr>
+    <tr>
+      <td><strong>Agency / Multi-Channel (20 hrs / mo)</strong><br>Client retainers &amp; campaigns</td>
+      <td>Not optimal</td>
+      <td>Creator Yearly $24/mo (<strong>$1.20/hr</strong> at 1,200 min/mo)</td>
+      <td>$49&ndash;$79/mo+</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="note">
+  <strong>Verified December 2026 ClipReap Terms:</strong> Free tier covers 1 video/day up to 15 minutes with no sign-up (5 min in select high-abuse regions) and lets you save 1 clip you pick free in 720p (kept 7 days); new accounts receive 15 free minutes once. Paid packs (Mini $4.99 / 60 min, Starter $9.90 / 180 min) never expire, export in watermark-free 1080p, and keep clips for 90 days. Checkout uses 1-step tax-included payment via Subotiz or Waffo (Card, Apple Pay, Google Pay) or PayPal for one-time packs, backed by a 14-day refund minus used minutes. Full breakdown: <a href="https://freeaiclipper.com/pay-as-you-go-ai-clipper">Pay-As-You-Go AI Clipper</a> &middot; <a href="https://freeaiclipper.com/pricing">ClipReap Pricing</a>.
+</div>
+
+<h2>8. Related Studies in This Open Benchmark</h2>
+<ul>
+  <li><a href="index.html">Benchmark Home: 2026 Free AI Video Clippers Comparison Table</a></li>
+  <li><a href="2026-study.html">Study #1: Why Full-Frame 9:16 Layouts Beat Face-Tracking Auto-Crop</a></li>
+  <li><a href="twitch-hud-study.html">Study #2: Why AI Auto-Crop Breaks Gaming Streams and Podcasts</a></li>
+  <li><a href="podcast-clipping-study.html">Study #3: Turning Two-Host Podcasts Into 9:16 Shorts Without Cutting Co-Host Reactions</a></li>
+  <li><a href="ai-clipper-accuracy-study.html">Study #4: AI Video Clipper Accuracy Benchmark (2026)</a></li>
+</ul>
+
+<p>All benchmark tables, datasets, and FFmpeg scripts are maintained under the MIT License at <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark">github.com/xxrenzhe/ai-video-clipper-benchmark</a>.</p>
+</article>
+</body>
+</html>
