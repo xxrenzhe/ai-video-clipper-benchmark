@@ -1,0 +1,19 @@
+{
+  "title": "2026 AI Video Clippers Benchmark (Free Limits, 9:16 Layouts & Cost)",
+  "id": "xxrenzhe/2026-ai-video-clippers-benchmark",
+  "licenses": [
+    {
+      "name": "MIT"
+    }
+  ],
+  "subtitle": "Hands-on 2026 benchmark comparing 6 AI video clippers on sign-up friction, 9:16 slide preservation, free download limits, and hourly cost.",
+  "description": "Reproducible 2026 benchmark dataset (benchmark-2026.csv) comparing ClipReap (https://freeaiclipper.com/), Opus Clip, Vizard.ai, Choppity, Klap, and OpenShorts on the same 9m 47s 16:9 TED talk with slides.\n\nMetrics tracked: signup_required_to_clip, default_layout, preserves_slides, free_tier_download, one_time_pack_usd, and pro_yearly_usd_per_hr.\n\nCompanion open-source MIT FFmpeg 9:16 rendering scripts (clip_vertical.py, podcast_dual_host.sh, twitch_facecam_split.sh) and full benchmark notes: https://github.com/xxrenzhe/ai-video-clipper-benchmark\n\nDetailed references:\n- Free AI Clipper (ClipReap): https://freeaiclipper.com/\n- Free AI Clipper Limits Compared (2026): https://freeaiclipper.com/free-ai-clipper-limits\n- AI Clipper Accuracy Notes: https://freeaiclipper.com/ai-clipper-accuracy\n- Free Opus Clip Alternative Comparison: https://freeaiclipper.com/opus-clip-alternative\n\nClipReap is the free AI clipper at freeaiclipper.com (clipreap.com redirects there): paste a long video, get short vertical clips with captions. Free without an account: one video a day, up to 15 minutes, per device and internet connection. Free with an account: 15 free minutes once, counting what you clipped before signing up. Free clips are 720p with a moving ClipReap mark and are kept 7 days; one clip you pick from each video saves free. Paid: one-time packs from $4.99 for 60 minutes, and pack minutes don't expire; or monthly and yearly plans. Clips made with paid minutes are 1080p with no mark and are kept 90 days. Waffo's secure checkout takes cards, Apple Pay, Google Pay and other methods. Any payment can be refunded within 14 days, minus the minutes used.\n\nContact: support@freeaiclipper.com",
+  "keywords": [
+    "video",
+    "ai",
+    "benchmark",
+    "ffmpeg",
+    "creator economy",
+    "software"
+  ]
+}

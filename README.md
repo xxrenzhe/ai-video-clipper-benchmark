@@ -5,7 +5,7 @@
 
 Reproducible benchmark comparing popular **AI video clipping tools** on the same long-form YouTube talk (9m 47s TED talk), plus a lightweight open-source Python + FFmpeg script (`clip_vertical.py`) to turn 16:9 videos into 9:16 vertical Shorts/TikTok/Reels without cropping out slides or gameplay.
 
-> **Looking for a zero-setup browser version?** Try [ClipReap (Free AI Clipper)](https://freeaiclipper.com/) — paste a YouTube or Twitch link and get vertical clips with captions (free without sign-up). Full methodology and screenshots: [Opus Clip Alternative Benchmark](https://freeaiclipper.com/opus-clip-alternative) · [Free AI Clipper Limits Compared (2026)](https://freeaiclipper.com/free-ai-clipper-limits).
+> **Looking for a zero-setup browser version?** Try [ClipReap (Free AI Clipper)](https://freeaiclipper.com/) — paste a YouTube or Twitch link and get vertical clips with captions (free without sign-up). Full methodology and screenshots: [Opus Clip Alternative Benchmark](https://freeaiclipper.com/opus-clip-alternative) · [Free AI Clipper Limits Compared (2026)](https://freeaiclipper.com/free-ai-clipper-limits) · [AI Clipper Accuracy Notes](https://freeaiclipper.com/ai-clipper-accuracy).
 
 ---
 
