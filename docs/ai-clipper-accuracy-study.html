@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Video Clipper Accuracy Benchmark (2026): Why Highlight Detection and Full-Frame Framing Both Matter</title>
+  <meta name="description" content="Hands-on 2026 accuracy evaluation of AI video clippers: boundary cuts, caption timing, slide &amp; HUD preservation, plus reproducible MIT FFmpeg scripts and dataset cards.">
+  <link rel="canonical" href="https://xxrenzhe.github.io/ai-video-clipper-benchmark/ai-clipper-accuracy-study.html">
+</head>
+<body>
+<article>
+  <h1>AI Video Clipper Accuracy Benchmark (2026): Why Highlight Detection and Full-Frame Framing Both Matter</h1>
+
+  <p>Most creators evaluate an AI video clipper on a single question: did it find a good viral hook? In practice, clip usability fails on three separate accuracy dimensions—and a strong hook score cannot rescue a clip that cuts off mid-sentence or crops out the slide the speaker is pointing at.</p>
+
+  <p>In our open <a href="https://xxrenzhe.github.io/ai-video-clipper-benchmark/">2026 AI Video Clipper Benchmark</a>, we tested six widely used tools on the same 9m 47s 16:9 TED talk with presentation slides and compared real-world output accuracy alongside free-tier download rules and hourly cost.</p>
+
+  <h2>The Three Accuracy Failure Modes in Automated Short-Form Clipping</h2>
+
+  <ul>
+    <li><strong>1. Narrative boundary accuracy (start/end cut precision):</strong> Weak clippers slice on raw silence gaps or fixed 30-second windows, dropping the setup question or cutting off the final punchline. Usable clips need complete thought boundaries with a self-contained opening hook.</li>
+    <li><strong>2. Visual context accuracy (16:9 to 9:16 framing):</strong> Center-crop defaults discard roughly 68% of a horizontal 16:9 frame. On lectures, coding demos, dual-host podcasts, and Twitch gameplay streams, face-tracking auto-crop hides presentation slides, HUD elements, and co-host reactions—even when the transcript itself is accurate.</li>
+    <li><strong>3. Caption synchronization &amp; safe-zone placement:</strong> Accurate speech-to-text transcripts still fail on mobile if captions drift out of sync or sit underneath TikTok, Reels, and YouTube Shorts UI buttons.</li>
+  </ul>
+
+  <h2>Open Benchmark Dataset &amp; Reproducible Local Rendering (MIT)</h2>
+
+  <p>Every tool comparison row is tracked in machine-readable CSV format (<code>benchmark-2026.csv</code>) inside the <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark">xxrenzhe/ai-video-clipper-benchmark</a> repository, along with ready-to-publish dataset cards for Hugging Face and Kaggle under <code>datasets/</code>.</p>
+
+  <p>Developers and editors who prefer local rendering can reproduce the three benchmarked 9:16 layouts (<code>title</code>, <code>blur</code>, and <code>crop</code>) using our MIT-licensed Python 3.9+ wrapper (<a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark/blob/main/clip_vertical.py">clip_vertical.py</a>) and production Bash recipes for two-host podcasts (<a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark/blob/main/scripts/podcast_dual_host.sh">podcast_dual_host.sh</a>) and Twitch gameplay splits (<a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark/blob/main/scripts/twitch_facecam_split.sh">twitch_facecam_split.sh</a>).</p>
+
+  <h2>Testing Accuracy Yourself Without a Credit Card or Sign-Up Wall</h2>
+
+  <p>Because highlight accuracy depends heavily on your specific genre (solo talking-head vs. slide lecture vs. multi-host podcast vs. fast gameplay), the fastest verification is running one of your own videos through a browser tool with transparent limits. See the full breakdown of <a href="https://freeaiclipper.com/ai-clipper-accuracy">AI clipper accuracy</a>, <a href="https://freeaiclipper.com/free-ai-clipper-limits">free AI clipper limits compared</a>, and our <a href="https://freeaiclipper.com/opus-clip-alternative">free Opus Clip alternative</a> side-by-side notes.</p>
+
+  <h2>ClipReap at a Glance</h2>
+
+  <p>ClipReap is the free AI clipper at <a href="https://freeaiclipper.com/">freeaiclipper.com</a> (clipreap.com redirects there): paste a long video, get short vertical clips with captions. Free without an account: one video a day, up to 15 minutes, per device and internet connection. Free with an account: 15 free minutes once, counting what you clipped before signing up. Free clips are 720p with a moving ClipReap mark and are kept 7 days; one clip you pick from each video saves free. Paid: one-time packs from $4.99 for 60 minutes, and pack minutes don't expire; or monthly and yearly plans. Clips made with paid minutes are 1080p with no mark and are kept 90 days. Waffo's secure checkout takes cards, Apple Pay, Google Pay and other methods. Any payment can be refunded within 14 days, minus the minutes used.</p>
+
+  <p>Full open-source benchmark CSV, dataset cards, and MIT FFmpeg scripts: <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark">github.com/xxrenzhe/ai-video-clipper-benchmark</a>. Questions or benchmark corrections: <code>support@freeaiclipper.com</code>.</p>
+</article>
+</body>
+</html>
