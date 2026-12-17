@@ -37,6 +37,7 @@ All tools were tested on the same public 9:47 TED talk (16:9 with presentation s
    - [Webinar & Zoom Recording to Shorts](https://freeaiclipper.com/webinar-to-shorts) · [Sports Highlight Video Maker](https://freeaiclipper.com/sports-highlight-maker)
    - [Kick Clip Maker](https://freeaiclipper.com/kick-clip-maker) · [Pay-As-You-Go AI Video Clipper (No Subscription)](https://freeaiclipper.com/pay-as-you-go-ai-clipper)
    - [CapCut AI Clipper Alternative](https://freeaiclipper.com/capcut-ai-clipper-alternative) · [Whop Clipping Tool](https://freeaiclipper.com/whop-clipping-tool)
+   - [Free AI Clipper for Chromebook](https://freeaiclipper.com/ai-clipper-for-chromebook) · [Free Clipping Software](https://freeaiclipper.com/free-clipping-software) (Zero-install browser clipping benchmark: [Chromebook Clipping Guide](https://xxrenzhe.github.io/ai-video-clipper-benchmark/chromebook-clipping-guide.html))
 
 
 ---

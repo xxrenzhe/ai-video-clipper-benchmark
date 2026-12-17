@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chromebook Video Clipping Benchmark (2026): Cloud Browser Clippers vs. Local FFmpeg &amp; WebAssembly</title>
+  <meta name="description" content="Hands-on 2026 guide comparing Crostini FFmpeg, in-browser ffmpeg.wasm, and zero-install cloud AI video clippers on 4 GB–8 GB Chromebooks for turning 16:9 videos into 9:16 Shorts.">
+  <link rel="canonical" href="https://xxrenzhe.github.io/ai-video-clipper-benchmark/chromebook-clipping-guide.html">
+</head>
+<body>
+<article>
+  <h1>Chromebook Video Clipping Benchmark (2026): Cloud Browser Clippers vs. Local FFmpeg &amp; WebAssembly</h1>
+
+  <p>Students, teachers, solo creators, and budget clippers frequently try to cut YouTube lectures, podcasts, or gaming VODs into vertical 9:16 Shorts on a Chromebook—only to discover that desktop editors like Premiere Pro, DaVinci Resolve, and desktop CapCut do not run natively on ChromeOS. Even when you enable the Crostini Linux container or try a browser-based WebAssembly editor, hardware constraints hit fast.</p>
+
+  <p>As part of our open <a href="https://xxrenzhe.github.io/ai-video-clipper-benchmark/">2026 AI Video Clipper Benchmark</a>, we compared the three practical ways to turn a 10–15 minute 16:9 video into captioned 9:16 clips on entry-level and mid-range Chromebooks (4 GB–8 GB RAM, 32 GB–64 GB eMMC storage, fanless Celeron/ARM CPUs).</p>
+
+  <h2>Why Local Video Clipping Struggles on Most Chromebooks</h2>
+
+  <ul>
+    <li><strong>1. Crostini Linux + local FFmpeg (CPU &amp; storage bottleneck):</strong> Running <code>ffmpeg</code> inside the ChromeOS Linux container works cleanly for short 30-second trims, and our open-source <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark/blob/main/clip_vertical.py">MIT clip_vertical.py wrapper</a> runs on Python 3.9+. However, downloading a 15-minute 1080p source file, running speech-to-text transcription locally, and software-encoding <code>libx264</code> 1080x1920 vertical outputs with burned-in subtitles routinely saturates fanless mobile CPUs at 100% and consumes gigabytes of scarce eMMC scratch space.</li>
+    <li><strong>2. Browser-side WebAssembly (<code>ffmpeg.wasm</code> memory wall):</strong> In-browser WASM editors avoid Linux setup, but ChromeOS tabs inherit strict per-tab memory limits. Loading an entire 1080p source MP4 into WASM linear memory plus decoding frames and burning captions frequently triggers out-of-memory tab crashes once inputs pass a few hundred megabytes on 4 GB Chromebooks.</li>
+    <li><strong>3. Auto-crop waste on educational and screen-recorded footage:</strong> Many web clippers default to narrow center-crop framing, discarding roughly 68% of a horizontal 16:9 frame. On Chromebook-heavy use cases—classroom lectures, coding walkthroughs, webinar slides, and game streams—cropping out the slide deck or HUD makes the output unusable.</li>
+  </ul>
+
+  <h2>Reproducible Local vs. Cloud Workflow Comparison</h2>
+
+  <p>If your Chromebook has Crostini Linux enabled (8 GB+ RAM recommended) and you only need to reframe a short pre-trimmed clip without AI highlight discovery or speech transcription, you can run a lightweight full-frame 9:16 Title Bar render locally with our MIT script:</p>
+
+  <p><code>python3 clip_vertical.py lecture.mp4 short_titlebar.mp4 --start 00:02:10 --duration 40 --layout title --srt captions.srt</code></p>
+
+  <p>For full-length YouTube links, Twitch VODs, or multi-clip batches where you want automated highlight selection, speech-to-text captions, and zero local disk or CPU overhead, offloading ingest and rendering to a cloud tab is dramatically faster. Your Chromebook only handles pasting the video link, choosing a full-frame 9:16 layout (<code>Title bar</code>, <code>Blur fill</code>, or <code>Center crop</code>), previewing the generated clips, and downloading the finished vertical MP4.</p>
+
+  <h2>Zero-Install Browser Checklist for Chromebook Creators</h2>
+
+  <ul>
+    <li><strong>No app installation or Linux container required:</strong> Open a standard Chrome tab and test a link directly with a <a href="https://freeaiclipper.com/ai-clipper-for-chromebook">free AI clipper for Chromebook</a>.</li>
+    <li><strong>Keep slides, code, and HUDs readable:</strong> Pick a full-frame <code>Title bar</code> or <code>Blur fill</code> layout instead of center-crop so 16:9 lecture slides and gameplay remain intact.</li>
+    <li><strong>Check free-tier download rules before uploading:</strong> Some web clippers require credit cards or lock downloads behind $15–$29/month subscriptions. Compare <a href="https://freeaiclipper.com/free-clipping-software">free clipping software</a>, <a href="https://freeaiclipper.com/free-ai-clipper-limits">free AI clipper limits compared</a>, and our <a href="https://freeaiclipper.com/opus-clip-alternative">free Opus Clip alternative</a> test matrix before committing to a recurring plan.</li>
+  </ul>
+
+  <h2>ClipReap at a Glance</h2>
+
+  <p>ClipReap is the free AI clipper at <a href="https://freeaiclipper.com/">freeaiclipper.com</a> (clipreap.com redirects there): paste a long video, get short vertical clips with captions. Free without an account: one video a day, up to 15 minutes, per device and internet connection. Free with an account: 15 free minutes once, counting what you clipped before signing up. Free clips are 720p with a moving ClipReap mark and are kept 7 days; one clip you pick from each video saves free. Paid: one-time packs from $4.99 for 60 minutes, and pack minutes don't expire; or monthly and yearly plans. Clips made with paid minutes are 1080p with no mark and are kept 90 days. Waffo's secure checkout takes cards, Apple Pay, Google Pay and other methods. Any payment can be refunded within 14 days, minus the minutes used.</p>
+
+  <p>Open-source benchmark CSV, dataset cards, and MIT FFmpeg scripts: <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark">github.com/xxrenzhe/ai-video-clipper-benchmark</a>. Benchmark feedback or corrections: <code>support@freeaiclipper.com</code>.</p>
+</article>
+</body>
+</html>
