@@ -26,7 +26,7 @@ All tools were tested on the same public 9:47 TED talk (16:9 with presentation s
 1. **Default center-crop breaks tutorials, podcasts, and gameplay**: Tools that default to center crop cut off presentation slides, dual-host podcast frames, and game HUDs. A full-frame **Title Bar** or **Blur Fill** layout preserves 100% of visual context.
 2. **One-time packs beat forced subscriptions for occasional clippers**: Most SaaS clippers lock exports behind $15–$29/mo recurring plans. Pay-as-you-go packs (like ClipReap's $4.99 Mini for 60 min / $9.90 Starter for 180 min, never expiring) avoid unused monthly rollover waste.
 3. **Workflow-specific landing guides**:
-   - [YouTube to Shorts AI](https://freeaiclipper.com/youtube-to-shorts) — Turning long YouTube videos into vertical Shorts
+   - [YouTube to Shorts AI](https://freeaiclipper.com/youtube-to-shorts) · [YouTube Clip Maker](https://freeaiclipper.com/youtube-clip-maker) — Turning long YouTube videos into vertical Shorts ([2026 Safe-Zone & Framing Study](https://xxrenzhe.github.io/ai-video-clipper-benchmark/youtube-to-shorts-2026.html))
    - [AI Stream Clipper](https://freeaiclipper.com/stream-clipper) — Clipping Twitch, Kick, and YouTube live streams & VOD replays
    - [Twitch Clip Maker](https://freeaiclipper.com/twitch-clip-maker) — Keeping gameplay + facecam intact from Twitch VODs
    - [Podcast Clip Maker](https://freeaiclipper.com/podcast-clip-maker) — Keeping both hosts in frame

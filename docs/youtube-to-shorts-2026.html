@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>YouTube to Shorts in 2026: 9:16 Framing Retention, Safe-Zone Caption Coordinates, and Source-Subtitle Collision Avoidance</title>
+  <meta name="description" content="Hands-on 2026 technical guide to turning long horizontal YouTube videos into vertical 9:16 YouTube Shorts without cropping key visuals, colliding with platform UI, or stacking double subtitles.">
+  <link rel="canonical" href="https://xxrenzhe.github.io/ai-video-clipper-benchmark/youtube-to-shorts-2026.html">
+</head>
+<body>
+<article>
+  <h1>YouTube to Shorts in 2026: 9:16 Framing Retention, Safe-Zone Caption Coordinates, and Source-Subtitle Collision Avoidance</h1>
+
+  <p>Turning a 15-to-60 minute horizontal YouTube video into high-retention vertical 9:16 Shorts fails for three repeatable engineering reasons long before anyone argues about hooks or pacing: aggressive center-crop framing deletes visual context, poorly placed captions collide with the YouTube Shorts title and action buttons, and adding auto-captions onto a source video that already contains burned-in text creates unreadable double subtitles.</p>
+
+  <p>As part of our open <a href="https://xxrenzhe.github.io/ai-video-clipper-benchmark/">2026 AI Video Clipper Benchmark</a>, we documented the framing geometry, safe-zone pixel coordinates, and FFmpeg pipeline needed to convert long-form YouTube talks, tutorials, podcasts, and livestreams into clean 1080x1920 vertical Shorts.</p>
+
+  <h2>1. Why Auto-Crop Costs Retention on Long-Form YouTube Videos</h2>
+
+  <p>A standard 16:9 YouTube frame (1920x1080) cropped directly to 9:16 (608x1080 scaled to 1080x1920) discards roughly 68% of the original horizontal frame. On a single talking-head vlog that punch-in is fine, but on most high-value YouTube formats—tutorials, screen demos, presentation decks, two-host interviews, and gaming streams—center-crop slices off the exact graphic the viewer came to see.</p>
+
+  <ul>
+    <li><strong>Title bar layout (full 16:9 frame preserved):</strong> Keeps 100% of slides, charts, code editors, and multi-speaker shots intact in the middle band of the 1080x1920 canvas while reserving clean top space for a hook title and clean lower-middle space for captions.</li>
+    <li><strong>Blur fill layout (full 16:9 frame over blurred background):</strong> Preserves the entire horizontal source while filling the top and bottom vertical margins with a dimmed, Gaussian-blurred copy of the frame so the Short feels full-bleed on mobile screens.</li>
+    <li><strong>Center crop layout (talking-head only):</strong> Best reserved strictly for single-camera speaking shots with no slides, lower-third graphics, or side-by-side co-hosts.</li>
+  </ul>
+
+  <h2>2. 1080x1920 Safe-Zone Coordinates for YouTube Shorts (2026)</h2>
+
+  <p>YouTube Shorts overlays channel metadata, clip titles, descriptions, and audio pills along the bottom edge, and stacks Like, Dislike, Comment, Share, and Remix icons down the right edge. Placing captions inside those zones makes words illegible on mobile phones.</p>
+
+  <ul>
+    <li><strong>Top UI clearance:</strong> Keep titles and top graphics below <code>y = 220 px</code> (leaving at least 11.5% headroom from the top edge).</li>
+    <li><strong>Bottom UI clearance:</strong> Keep the lowest subtitle baseline above <code>y = 1480 px</code> (at least <code>440 px</code> / 23% above the bottom edge) so captions never collide with the channel handle, title, or sound bar.</li>
+    <li><strong>Right action-rail clearance:</strong> Keep caption bounding boxes at least <code>150 px</code> inset from the right edge (<code>x &lt;= 930 px</code>) and <code>60 px</code> from the left edge so long words never slip behind the Like/Share buttons.</li>
+    <li><strong>Cross-platform safe band:</strong> Targeting <code>y = 1220–1440 px</code> with centered, 2-to-4 word chunks avoids UI overlap simultaneously across YouTube Shorts, TikTok, and Instagram Reels—critical if you cross-post the same vertical render.</li>
+  </ul>
+
+  <h2>3. Preventing Double Subtitles When Source Videos Already Have Text</h2>
+
+  <p>A common failure mode in automated <a href="https://freeaiclipper.com/youtube-to-shorts">YouTube to Shorts</a> pipelines is burning newly transcribed captions directly on top of existing burned-in subtitles, translated lower-thirds, or fast-moving semi-transparent text already baked into the original upload.</p>
+
+  <ul>
+    <li><strong>Detect source captions per clip window, not just globally:</strong> Many long YouTube videos only have burned-in subtitles during specific guest clips, interviews, or translated segments. Checking frame-level caption presence per segment lets you suppress added captions only where source text already occupies the lower frame while keeping captions active on clean segments.</li>
+    <li><strong>Guard phrase boundaries and timing:</strong> Overly short subtitle chunks (&lt;300 ms) cause visual flicker on mobile. Grouping words into natural 2–4 word phrases and trimming subtitle timestamps strictly inside clip boundaries prevents orphaned captions at cut points.</li>
+  </ul>
+
+  <h2>4. Reproducible FFmpeg Command for Safe-Zone YouTube Shorts</h2>
+
+  <p>If you prefer a local open-source workflow, our <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark/blob/main/clip_vertical.py">MIT clip_vertical.py wrapper</a> renders full-frame 1080x1920 Shorts with burned-in SRT subtitles using FFmpeg (Python 3.9+):</p>
+
+  <p><code>python3 clip_vertical.py youtube_source.mp4 short_safezone.mp4 --start 00:04:15 --duration 45 --layout title --srt captions.srt</code></p>
+
+  <p>For a direct single-command FFmpeg pipeline with explicit safe-zone ASS subtitle margin (<code>MarginV=120</code> in 384p virtual ASS coordinates, placing text cleanly above the Shorts bottom bar) and `-14 LUFS` loudness normalization:</p>
+
+  <p><code>ffmpeg -ss 00:04:15 -t 45 -i youtube_source.mp4 -vf "scale=1080:-2:flags=lanczos,pad=1080:1920:(ow-iw)/2:(oh-ih)/2:color=#0f0f12,subtitles=captions.srt:force_style='Alignment=2,MarginV=120,MarginL=40,MarginR=55,Fontsize=18,Outline=2'" -af "loudnorm=I=-14:TP=-1.5:LRA=11" -c:v libx264 -crf 20 -preset medium -c:a aac -b:a 160k -movflags +faststart short_safezone.mp4</code></p>
+
+  <h2>5. Browser-Based Alternative Without Local FFmpeg Setup</h2>
+
+  <p>When you want automated highlight selection, speech-to-text captions, source-subtitle detection on uploads, and full-frame 9:16 exports straight from a YouTube link without installing <code>yt-dlp</code> or FFmpeg, you can test the same workflow directly in the browser with a <a href="https://freeaiclipper.com/youtube-clip-maker">YouTube clip maker</a> or dedicated <a href="https://freeaiclipper.com/youtube-to-shorts">YouTube to Shorts AI clipper</a>. You can also compare zero-install <a href="https://freeaiclipper.com/free-clipping-software">free clipping software</a>, check <a href="https://freeaiclipper.com/free-ai-clipper-limits">free AI clipper limits compared</a>, or review our side-by-side <a href="https://freeaiclipper.com/opus-clip-alternative">free Opus Clip alternative</a> benchmark.</p>
+
+  <h2>ClipReap at a Glance</h2>
+
+  <p>ClipReap is the product at <a href="https://freeaiclipper.com/">freeaiclipper.com</a> (Free AI Clipper is the site name, and clipreap.com redirects there): paste a YouTube link, a Twitch past broadcast, or upload a video file to get short vertical clips with captions. Free guest preview: where available, guests can clip and preview one video a day, up to 15 minutes per device and internet connection; sign in to download one clip per video for free in 720p with a moving watermark and a 1.5-second end card (guest results reopen in the same browser for 24 hours; signed-in users can find free clips in My clips for up to 7 days). Free with an account: 15 free minutes once (not in every country), counting what you clipped before signing up. Paid: one-time packs from $4.99 for 60 minutes, and pack minutes don't expire; or monthly and yearly plans. Clips made with paid minutes are 1080p with no mark and are kept 90 days. After you sign in, available payment methods appear at checkout (card, Apple Pay, and Google Pay depend on device and region; one-time packs can also use PayPal where offered; taxes are included). Any payment can be refunded within 14 days, minus the minutes used, and a job that fails gives its minutes back automatically.</p>
+
+  <p>Open-source benchmark CSV, dataset cards, and MIT FFmpeg scripts: <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark">github.com/xxrenzhe/ai-video-clipper-benchmark</a>. Benchmark feedback or corrections: <code>support@freeaiclipper.com</code>.</p>
+</article>
+</body>
+</html>
