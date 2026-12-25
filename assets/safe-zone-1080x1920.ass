@@ -1,0 +1,23 @@
+[Script Info]
+; MIT License — https://github.com/xxrenzhe/ai-video-clipper-benchmark
+; Explicit 1080x1920 coordinate system for YouTube Shorts, TikTok, and Instagram Reels.
+; Setting PlayResX/PlayResY prevents libass from defaulting to 384x288 and mis-scaling margins.
+; Safe caption box across all three platforms: X=60..920 (right 160px reserved for action icons),
+; Y=260..1460 (bottom 460px reserved for channel/caption/audio overlays).
+Title: 1080x1920 Cross-Platform Safe-Zone Subtitle Template
+ScriptType: v4.00+
+WrapStyle: 2
+ScaledBorderAndShadow: yes
+PlayResX: 1080
+PlayResY: 1920
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+; ShortsSafe: bottom-center aligned, lifted 440px above bottom edge (Y ~ 1340..1480)
+Style: ShortsSafe,Arial,62,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,0,2,60,160,440,1
+; SplitMidBand: centered in the middle band between facecam (Y=768) and full 16:9 game (Y=1000)
+Style: SplitMidBand,Arial,60,&H00FFFFFF,&H0000FFFF,&H00000000,&H64000000,-1,0,0,0,100,100,0,0,1,4,0,8,60,160,810,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:03.00,ShortsSafe,,0,0,0,,Replace these lines or convert your SRT with ffmpeg -i in.srt out.ass

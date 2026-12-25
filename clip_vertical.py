@@ -14,9 +14,10 @@ import argparse
 import shutil
 import subprocess
 import sys
+from typing import Optional
 
 
-def build_filter(layout: str, srt_path: str | None) -> str:
+def build_filter(layout: str, srt_path: Optional[str]) -> str:
     if layout == "title":
         vf = (
             "scale=1080:-2:flags=lanczos,"
