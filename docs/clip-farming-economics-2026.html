@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Clip Farming &amp; Content Rewards Economics: Real RPM Math vs. Hype</title>
+<meta name="description" content="Data-driven 2026 breakdown of clip farming and content rewards campaigns: view floors, pool caps, auto-crop retention loss, safe-zone captions, and pay-as-you-go vs. subscription cost math.">
+<link rel="canonical" href="https://xxrenzhe.github.io/ai-video-clipper-benchmark/clip-farming-economics-2026.html">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #18181b; line-height: 1.72; }
+  h1 { font-size: 28px; line-height: 1.25; margin-bottom: 10px; }
+  h2 { font-size: 20px; margin-top: 30px; margin-bottom: 10px; }
+  p, li { font-size: 16px; }
+  .meta { color: #71717a; font-size: 14px; margin-bottom: 24px; }
+  a { color: #ea5a10; text-decoration: none; font-weight: 500; }
+  a:hover { text-decoration: underline; }
+  code { background: #f4f4f5; padding: 2px 6px; border-radius: 4px; font-size: 14px; }
+</style>
+</head>
+<body>
+<article>
+  <h1>2026 Clip Farming &amp; Content Rewards Economics: Real RPM Math vs. Hype</h1>
+  <p class="meta">Published 2026-12-26 &middot; Open-Source Research Study #8 from the <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark">2026 AI Video Clipper Benchmark</a> (MIT FFmpeg scripts).</p>
+
+  <p>Short-form <a href="https://freeaiclipper.com/clip-farming">clip farming</a> and creator bounty pools grew rapidly in 2026 because long-form streamers, podcasters, and brands need steady vertical clips across TikTok, YouTube Shorts, and Instagram Reels, while independent clippers want performance-based payouts without building a personal brand first. Most viral posts highlight one lucky payout screenshot and omit the unit economics underneath—view floors, pool caps, approval rejections, and recurring software burn.</p>
+
+  <h2>1. The Three Guardrails That Decide Whether a Clipping Campaign Pays</h2>
+  <p>Public <a href="https://freeaiclipper.com/clipping-campaigns">clipping campaigns</a> and <a href="https://freeaiclipper.com/content-rewards-clipping">content rewards clipping</a> pools typically pay on an RPM (revenue per 1,000 qualifying views) basis, bounded by three practical rules:</p>
+  <ul>
+    <li><strong>Qualifying view floor:</strong> Many pools pay $0 below 1,000 to 5,000 views per upload, so 60%–80% of test uploads earn nothing even when they collect several hundred views.</li>
+    <li><strong>Pool budget drain &amp; per-clip ceiling:</strong> Total campaign pools often drain mid-week once one clip crosses 1M–2M views, and per-video payout caps commonly sit between $100 and $500.</li>
+    <li><strong>Formatting and compliance review:</strong> Clips with cut-off faces, unreadable captions hidden behind the Shorts/TikTok UI, double subtitles, or missing campaign disclosures fail manual review.</li>
+  </ul>
+  <p>At typical public pool rates of $0.50–$1.50 per 1,000 qualifying views, earning $50 requires 33,000 to 100,000 qualifying views; higher-paying brand campaigns ($1.50–$3.00 RPM) require 17,000 to 33,000 qualifying views plus stricter review. Because campaign volume is uneven week to week, paying $29–$69/month for an expiring editing subscription can turn a slow week into an $8–$10/hour footage cost before a single payout clears.</p>
+
+  <h2>2. Why Auto-Crop Quietly Destroys Retention and Payout Approval</h2>
+  <p>In our <a href="https://xxrenzhe.github.io/ai-video-clipper-benchmark/">2026 AI Video Clipper Benchmark</a>, standard 16:9-to-9:16 center/face-tracking auto-crop discards <strong>68.36% of the original horizontal frame</strong> (keeping only <code>607.5 px</code> of a <code>1920 px</code> source). On Twitch and Kick gaming VODs, reaction streams, and multi-host podcasts, blind cropping triggers three predictable retention drops:</p>
+  <ul>
+    <li><strong>Missing HUD and scoreboard:</strong> Viewers cannot read the kill feed, chat reaction, or slide headline and swipe away inside the first two seconds.</li>
+    <li><strong>Missing co-host reactions:</strong> Two-speaker comedy and debate clips lose their visual punchline when only one person stays on screen.</li>
+    <li><strong>Caption collisions:</strong> Placing captions below <code>y = 1480 px</code> on a <code>1080x1920</code> render pushes text behind TikTok, Shorts, and Reels descriptions; keeping 2–4 word chunks inside <code>y = 1220–1440 px</code> and inset <code>150 px</code> from the right edge stays readable across all three apps.</li>
+  </ul>
+
+  <h2>3. Two Lean Stacks With Zero Recurring Subscription Burn</h2>
+  <ul>
+    <li><strong>Local open-source FFmpeg workflow (MIT, $0):</strong> Use our <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark/releases/tag/v1.5.0">v1.5.0 5-script FFmpeg vertical toolkit</a>—including <code>facecam_full_game.sh</code>, <code>youtube_shorts_safezone.sh</code>, <code>podcast_dual_host.sh</code>, and the <code>1080x1920</code> safe-zone <code>.ass</code> subtitle template with <code>-14 LUFS</code> loudness normalization.</li>
+    <li><strong>Browser-based workflow without local installs:</strong> Test full-frame 9:16 layouts directly in the browser with <a href="https://freeaiclipper.com/">ClipReap (Free AI Clipper)</a> or the dedicated <a href="https://freeaiclipper.com/whop-clipping-tool">Whop clipping tool</a> and <a href="https://freeaiclipper.com/pay-as-you-go-ai-clipper">pay-as-you-go AI clipper</a> workflow—paste a YouTube or Twitch VOD link or upload a Kick/OBS file, choose from 7 vertical layouts (including <em>Title bar</em>, <em>Blur fill</em>, <em>Facecam split</em>, and <em>Facecam + full game</em>) plus <em>No added captions</em> when source subtitles are already burned in, and only buy non-expiring minute packs when an active campaign justifies scaling up.</li>
+  </ul>
+
+  <h2>4. Pre-Upload Checklist for Content Rewards Submissions</h2>
+  <ul>
+    <li>Start inside the first 0–2 seconds on the hook or visual climax with zero dead air.</li>
+    <li>Use full-frame 9:16 layouts whenever slides, gameplay HUDs, chat overlays, or two hosts carry the context.</li>
+    <li>Keep captions inside the cross-platform safe band (<code>y = 1220–1440 px</code>, <code>x &lt;= 930 px</code>) and switch to <em>No added captions</em> if source text is already burned in.</li>
+    <li>Verify remaining campaign pool budget, watermark rules, and hashtag requirements before batch-rendering clips.</li>
+  </ul>
+
+  <h2>ClipReap at a Glance</h2>
+  <p>ClipReap is the product at <a href="https://freeaiclipper.com/">freeaiclipper.com</a> (Free AI Clipper is the site name, and clipreap.com redirects there): paste a YouTube link, a Twitch past broadcast, or upload a video file to get short vertical clips with captions. Free guest preview: where available, guests can clip and preview one video a day, up to 15 minutes per device and internet connection; sign in to download one clip per video for free in 720p with a moving ClipReap mark and a 1.5-second end card (guest results reopen in the same browser for 24 hours; signed-in users can find free clips in My clips for up to 7 days). Free with an account: 15 free minutes once (not in every country), counting what you clipped before signing up. Paid: one-time packs from $4.99 for 60 minutes or $9.90 for 180 minutes, and pack minutes don't expire; or monthly and yearly plans. Clips made with paid minutes are 1080p with no mark, support 11-language bilingual captions and <code>.SRT</code> export, and are kept 90 days. Any payment can be refunded within 14 days, minus the minutes used, and a job that fails gives its minutes back automatically.</p>
+</article>
+</body>
+</html>
