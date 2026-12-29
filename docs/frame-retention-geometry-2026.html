@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why 9:16 Auto-Crop Discards 68.36% of 16:9 Video: Frame-Retention Geometry &amp; Safe-Zone Math (2026)</title>
+<meta name="description" content="Engineering breakdown of 16:9-to-9:16 vertical video conversion: exact 68.36% pixel-loss math, 5 layout geometries, 1080x1920 cross-platform caption safe zones, and MIT FFmpeg recipes.">
+<link rel="canonical" href="https://xxrenzhe.github.io/ai-video-clipper-benchmark/frame-retention-geometry-2026.html">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; color: #18181b; line-height: 1.72; }
+  h1 { font-size: 28px; line-height: 1.25; margin-bottom: 10px; }
+  h2 { font-size: 20px; margin-top: 30px; margin-bottom: 10px; }
+  p, li { font-size: 16px; }
+  .meta { color: #71717a; font-size: 14px; margin-bottom: 24px; }
+  a { color: #ea5a10; text-decoration: none; font-weight: 500; }
+  a:hover { text-decoration: underline; }
+  code { background: #f4f4f5; padding: 2px 6px; border-radius: 4px; font-size: 14px; }
+  pre { background: #f4f4f5; padding: 14px 16px; border-radius: 8px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<article>
+  <h1>Why 9:16 Auto-Crop Silently Discards 68.36% of 16:9 Video: Frame-Retention Geometry &amp; Safe-Zone Math</h1>
+  <p class="meta">Published 2026-12-29 &middot; Open-Source Research Study #9 from the <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark">2026 AI Video Clipper Benchmark</a> (MIT FFmpeg scripts).</p>
+
+  <p>Most automated video clippers treat horizontal-to-vertical conversion as a single face-tracking problem: find a face inside a <code>1920x1080</code> frame, draw a <code>607x1080</code> vertical box around it, and upscale to <code>1080x1920</code>. That works for a solo talking-head vlog, but on lectures with slides, coding demos, Twitch or Kick gaming VODs, and two-host podcasts, blind center crop silently deletes the exact visual context viewers came to see.</p>
+
+  <h2>1. The 68.36% Pixel-Loss Equation</h2>
+  <p>Start with a standard 1080p 16:9 frame (<code>1920 x 1080 = 2,073,600 px</code>) targeting a vertical 9:16 output (aspect ratio <code>0.5625</code>):</p>
+  <ul>
+    <li><strong>Retained width:</strong> <code>1080 x (9 / 16) = 607.5 px</code>.</li>
+    <li><strong>Retained pixel area:</strong> <code>607.5 x 1080 = 656,100 px</code> (only <strong>31.64%</strong> of the source frame).</li>
+    <li><strong>Discarded pixel area:</strong> <code>1,417,500 px</code> (<strong>68.36%</strong> permanently cropped out).</li>
+    <li><strong>Upscale softening:</strong> Scaling <code>607.5 -&gt; 1080 px</code> forces a <code>1.778x</code> linear enlargement before Shorts, TikTok, or Reels even re-encode the file, blurring terminal fonts, slide bullets, and kill feeds.</li>
+  </ul>
+
+  <h2>2. Five Deterministic 9:16 Layout Geometries</h2>
+  <p>Instead of forcing center crop onto every source file, match the 9:16 layout to the information density of the original 16:9 frame:</p>
+  <ul>
+    <li><strong>Title Bar / Letterbox Full-Frame (100% retained):</strong> Scales the full 16:9 frame to <code>1080x608</code> in the center band, reserving top headroom for a hook title and lower band for readable captions—ideal for slides, webinars, and code walkthroughs.</li>
+    <li><strong>Blur Fill Full-Frame (100% retained):</strong> Overlays the sharp <code>1080x608</code> source over a darkened Gaussian-blurred <code>1080x1920</code> background for sports, outdoor clips, and wide shots.</li>
+    <li><strong>Facecam Split (HUD + facecam):</strong> Crops the webcam overlay into the top panel while preserving the gameplay viewport below.</li>
+    <li><strong>Facecam + Full Game (100% uncropped 16:9 HUD):</strong> Keeps the entire <code>1080x608</code> 16:9 game viewport uncropped beneath the zoomed facecam so minimaps and inventory bars stay intact.</li>
+    <li><strong>Dual-Host Vertical Stack (~85–100% of both hosts):</strong> Stacks left and right halves vertically (<code>1080x960</code> each) so two-host podcast reactions stay visible without jarring speaker cuts.</li>
+  </ul>
+
+  <h2>3. Cross-Platform 1080x1920 Caption Safe-Zone Coordinates</h2>
+  <p>Even with full-frame layouts, misplacing burned-in captions makes clips unreadable on phones across YouTube Shorts, TikTok, and Instagram Reels:</p>
+  <ul>
+    <li><strong>Right-rail UI buttons:</strong> Occupy roughly <code>x = 930–1080 px</code>; inset captions at least <code>150 px</code> from the right edge (<code>MarginR=150</code>).</li>
+    <li><strong>Bottom description &amp; audio ticker:</strong> Covers roughly <code>y = 1480–1920 px</code>; keep 2–4 word caption chunks inside <code>y = 1220–1440 px</code>.</li>
+    <li><strong>Explicit <code>.ass</code> resolution:</strong> Always declare <code>PlayResX: 1080</code> and <code>PlayResY: 1920</code> in the subtitle header so <code>libass</code> does not fall back to its legacy <code>384x288</code> virtual grid.</li>
+    <li><strong>Double-caption guard:</strong> If the source video already burns captions into the lower third, disable added subtitles rather than stacking two overlapping text layers.</li>
+  </ul>
+
+  <h2>4. Reproducible MIT FFmpeg Recipes vs. Browser Workflows</h2>
+  <p>All five production scripts (<code>facecam_full_game.sh</code>, <code>youtube_shorts_safezone.sh</code>, <code>podcast_dual_host.sh</code>, <code>twitch_facecam_split.sh</code>, plus <code>assets/safe-zone-1080x1920.ass</code> with <code>-14 LUFS</code> loudness normalization) are available under the MIT license in our <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark/releases/tag/v1.5.0">v1.5.0 open-source toolkit</a>.</p>
+  <p>Local FFmpeg excels when you already know exact timestamps and run batch jobs on a fast CPU. When you need automated highlight discovery across long podcasts or streams—or work on a low-RAM laptop or Chromebook—a browser-based <a href="https://freeaiclipper.com/">free AI clipper</a> removes local encoding bottlenecks. For a side-by-side comparison of free tiers, layout modes, and pay-as-you-go pricing across tools, see our <a href="https://freeaiclipper.com/free-clipping-software">free clipping software</a> breakdown and the full <a href="https://xxrenzhe.github.io/ai-video-clipper-benchmark/">2026 AI Video Clipper Benchmark</a>.</p>
+
+  <h2>ClipReap at a Glance</h2>
+  <p>ClipReap is the product at <a href="https://freeaiclipper.com/">freeaiclipper.com</a> (Free AI Clipper is the site name, and clipreap.com redirects there): paste a YouTube link, a Twitch past broadcast, or upload a video file to get short vertical clips with captions across 7 vertical layouts (including <em>Title bar</em>, <em>Blur fill</em>, <em>Two speakers</em>, <em>Slides + speaker</em>, <em>Facecam split</em>, and <em>Facecam + full game</em>) plus a <em>No added captions</em> option. Free guest preview: where available, guests can clip and preview one video a day, up to 15 minutes per device and internet connection; sign in to download one clip per video for free in 720p with a moving ClipReap mark and a 1.5-second end card (guest results reopen in the same browser for 24 hours; signed-in users can find free clips in My clips for up to 7 days). Free with an account: 15 free minutes once (not in every country), counting what you clipped before signing up. Paid: one-time packs from $4.99 for 60 minutes or $9.90 for 180 minutes, and pack minutes don't expire; or monthly and yearly plans. Clips made with paid minutes are 1080p with no mark, support 11-language bilingual captions and <code>.SRT</code> export, and are kept 90 days. Any payment can be refunded within 14 days, minus the minutes used, and a job that fails gives its minutes back automatically.</p>
+</article>
+</body>
+</html>
