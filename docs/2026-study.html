@@ -2,65 +2,83 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>2026 AI Video Clipper Benchmark: Why Full-Frame 9:16 Layouts Beat Face-Tracking Auto-Crop</title>
-<meta name="description" content="Hands-on 2026 benchmark comparing 6 browser-based AI video clippers (ClipReap, Opus Clip, Vizard, Klap, Choppity, OpenShorts) on frame retention, free-tier limits, and true cost per hour.">
+<title>2027 Q1 AI Video Clipper Benchmark: Why Full-Frame 9:16 Layouts Beat Face-Tracking Auto-Crop</title>
+<meta name="description" content="2027 Q1 re-verified hands-on benchmark (updated Dec 30, 2026) comparing 6 browser-based AI video clippers (ClipReap, Opus Clip, Vizard.ai, Klap, Choppity, OpenShorts) on 9:16 frame retention, free-tier limits, watermarks, retention windows, and true cost per hour.">
 </head>
 <body>
 <article>
-<h1>2026 AI Video Clipper Benchmark: Why Full-Frame 9:16 Layouts Beat Face-Tracking Auto-Crop</h1>
+<h1>2027 Q1 AI Video Clipper Benchmark: Why Full-Frame 9:16 Layouts Beat Face-Tracking Auto-Crop</h1>
 
-<p>Short-form vertical clips on YouTube Shorts, TikTok, and Instagram Reels have become the primary discovery engine for long-form YouTube creators, Twitch streamers, educators, and podcasters. Yet choosing an AI video clipping tool based on landing-page promises is harder than ever: nearly every tool advertises one-click viral Shorts while hiding account walls, aggressive auto-cropping, watermarks, or expiring monthly credit buckets.</p>
+<p><em>2027 Q1 Update (re-verified December 30, 2026): All six platforms below were re-checked against their live public pricing pages and free-tier rules entering Q1 2027. Machine-readable CSV datasets (<a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark/blob/main/benchmark-2027-q1.csv">benchmark-2027-q1.csv</a> and <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark/blob/main/benchmark-2026.csv">benchmark-2026.csv</a>) plus five MIT-licensed FFmpeg vertical scripts are open-sourced in the <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark">ai-video-clipper-benchmark GitHub repository</a> (Release v1.6.0).</em></p>
 
-<p>To measure real-world trade-offs objectively, we ran six widely used browser-based AI clippers—ClipReap, Opus Clip, Vizard.ai, Klap, Choppity, and OpenShorts—against the same 9-minute, 47-second widescreen talk containing both a presenter and presentation slides. The raw CSV dataset and an MIT-licensed FFmpeg reference script are open-sourced in the <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark">ai-video-clipper-benchmark GitHub repository</a>.</p>
+<p>Short-form vertical clips on YouTube Shorts, TikTok, and Instagram Reels remain the highest-leverage discovery channel for long-form YouTube creators, Twitch and Kick streamers, educators, and podcasters heading into 2027. Yet comparing AI video clippers from landing-page headlines alone is harder than ever: most platforms advertise one-click viral Shorts while burying sign-up walls, 3-day clip expiration, export paywalls, watermarks, or aggressive face-tracking auto-crops that slice off slides and game HUDs.</p>
 
-<h2>The 68.4% Geometry Problem With Auto-Crop Clippers</h2>
+<p>To measure real-world trade-offs objectively, we benchmarked six widely used browser-based AI clippers—ClipReap, Opus Clip, Vizard.ai, Klap, Choppity, and OpenShorts—on the same 9-minute, 47-second 16:9 widescreen TED talk containing both a presenter and presentation slides, and re-verified every platform's free-tier limits, watermark rules, storage retention, and paid entry pricing on December 30, 2026.</p>
 
-<p>Most first-generation AI clippers assume a single talking head sits dead center in a 16:9 widescreen frame. When they convert 1920x1080 footage to 1080x1920 vertical video via center or active-speaker cropping, only a 608-pixel-wide vertical slice survives—discarding 68.4% of the horizontal canvas.</p>
+<h2>The 68.36% Geometry Problem With Auto-Crop Clippers</h2>
 
-<p>That crop works reasonably well for solo vlogs, but it breaks down immediately on three huge creator categories:</p>
+<p>Most first-generation AI clippers assume a single talking head sits dead center in a 16:9 widescreen frame. When they convert 1920x1080 footage into 1080x1920 vertical video via center or active-speaker cropping, only a 607.5-pixel-wide horizontal slice survives—discarding <strong>68.36% of the original frame</strong> (1,312.5 horizontal pixels thrown away on every frame).</p>
 
-<ul>
-<li><strong>Lectures, tutorials, and SaaS product demos:</strong> Code snippets, spreadsheets, and slide diagrams live across the full width of the screen. Face-tracking zooms onto the speaker while slicing off the exact chart viewers came to see.</li>
-<li><strong>Twitch gameplay and MMO streams:</strong> Raid frames, boss health bars, minimaps, chat reactions, and corner facecams sit at the screen edges. Center cropping leaves viewers guessing what actually happened.</li>
-<li><strong>Two-person podcasts and interviews:</strong> Active-speaker jumping often cuts late during rapid banter or hides the co-host's reaction entirely.</li>
-</ul>
-
-<h2>Three Vertical Layout Modes Compared</h2>
-
-<p>Instead of forcing every video through face-tracking zoom, modern workflows separate framing from clipping across three repeatable geometries:</p>
+<p>That crop works reasonably well for solo vlogs, but it breaks immediately across three major creator categories:</p>
 
 <ul>
-<li><strong>Title Bar Full-Frame (100% canvas retained):</strong> Places the entire uncropped 16:9 video in the middle of the 9:16 canvas, with a clear hook headline above and burned-in captions below so subtitles never cover slides or gameplay action bars.</li>
-<li><strong>Blur Fill (100% canvas retained):</strong> Renders the intact 16:9 source over a softly blurred vertical copy of the frame, creating a native full-bleed mobile look without losing edge details.</li>
-<li><strong>Center / Face Crop (31.6% canvas retained):</strong> Best reserved strictly for single-speaker talking-head clips where nothing important exists outside the speaker's face.</li>
+<li><strong>Lectures, tutorials, webinars, and SaaS product demos:</strong> Code snippets, spreadsheets, and slide diagrams span the full 16:9 width. Face-tracking zooms onto the speaker while slicing off the exact chart or terminal command viewers clicked to see.</li>
+<li><strong>Twitch, Kick, and esports gameplay streams:</strong> Raid frames, boss health bars, minimaps, kill feeds, and corner facecams live at the screen edges. Center cropping leaves viewers guessing what actually happened.</li>
+<li><strong>Two-host podcasts and interviews:</strong> Active-speaker jumping often switches late during rapid banter or hides the co-host's reaction entirely.</li>
 </ul>
 
-<h2>Benchmark Highlights Across Six AI Video Clippers</h2>
+<h2>Full-Frame 9:16 Layouts Compared to Center Crop</h2>
 
-<p>Comparing workflow friction, layout defaults, and effective unit pricing across the six tested platforms revealed clear differences by use case:</p>
+<p>Instead of forcing every long-form video through face-tracking zoom, modern vertical workflows separate framing geometry from highlight detection across repeatable 1080x1920 layouts:</p>
 
 <ul>
-<li><strong>ClipReap (<a href="https://freeaiclipper.com/">free AI clipper</a>):</strong> Browser-based tool that allows one free daily video (up to 15 minutes) with no account required. Defaults to a full-frame Title Bar layout (with Blur Fill and Center Crop toggles), supports YouTube links, Twitch VODs, and uploads up to 4 GB, and offers non-expiring minute packs starting at $4.99 (30 minutes) alongside annual Pro at $132/year ($2.75/hour).</li>
-<li><strong>Opus Clip:</strong> Strong enterprise and agency suite with B-roll, brand templates, and multi-seat collaboration (60 free monthly minutes with sign-up and watermark; paid plans from ~$15–$29/month). Default active-speaker crop often needs manual overrides on slide decks or gaming HUDs.</li>
-<li><strong>Vizard.ai &amp; Klap:</strong> Account-gated SaaS platforms with polished caption presets and team workflows, well suited for high-volume agencies running recurring monthly schedules.</li>
-<li><strong>Choppity &amp; OpenShorts:</strong> Lightweight options focused on transcript-guided editing and quick vertical turnarounds.</li>
+<li><strong>Title Bar Full-Frame (100% 16:9 width retained):</strong> Places the intact uncropped 16:9 video in the middle of the 9:16 canvas, with a clear hook headline above and burned-in captions inside the cross-platform safe zone below so subtitles never cover slides or gameplay HUDs.</li>
+<li><strong>Blur Fill (100% 16:9 width retained):</strong> Renders the uncropped 16:9 source over a softly blurred vertical copy of the same frame for a full-bleed mobile look with zero lost edge details.</li>
+<li><strong>Facecam + Full Game &amp; Facecam Split (100% gameplay width or 40/60 split):</strong> Places the streamer's webcam in the top band and either the complete uncropped 16:9 game window or a 60% zoomed gameplay panel below, with captions anchored in the dedicated middle band.</li>
+<li><strong>Two Speakers &amp; Slides + Speaker:</strong> Stacks co-hosts vertically or pairs the presenter above the slide deck so neither reaction nor data disappears.</li>
+<li><strong>Center / Face Crop (31.64% width retained):</strong> Best reserved strictly for single-speaker talking-head clips where nothing essential sits outside the speaker's face.</li>
 </ul>
 
-<h2>Workflow Recommendations by Creator Type</h2>
+<h2>2027 Q1 Re-Verified Limits &amp; Pricing Across Six AI Video Clippers</h2>
 
-<p>Rather than installing heavy desktop suites or paying for an annual subscription before testing your hardest footage, evaluate browser-based <a href="https://freeaiclipper.com/free-clipping-software">free clipping software</a> matched directly to your source format:</p>
+<p>Re-verifying each platform's public pricing page and free-tier terms on December 30, 2026 showed a widening gap between subscription-only SaaS suites and pay-as-you-go browser clippers. For the full side-by-side limits breakdown, see <a href="https://freeaiclipper.com/free-ai-clipper-limits">free AI clipper limits compared</a> and the hands-on <a href="https://freeaiclipper.com/opus-clip-alternative">free Opus Clip alternative benchmark</a>.</p>
 
 <ul>
-<li><strong>YouTube educators and SaaS demos:</strong> Use a full-frame <a href="https://freeaiclipper.com/youtube-to-shorts">YouTube to Shorts AI workflow</a> so slides, UI walkthroughs, and terminal screens stay 100% legible on phones.</li>
-<li><strong>Twitch and gaming streamers:</strong> Preserve HUD elements and facecams with a dedicated <a href="https://freeaiclipper.com/twitch-clip-maker">Twitch clip maker</a> that transcribes Discord voice comms into captions below the gameplay window.</li>
-<li><strong>Podcasters and interview hosts:</strong> Keep both hosts visible during cross-talk using a full-frame <a href="https://freeaiclipper.com/podcast-clip-maker">podcast clip maker</a> instead of jumpy single-face crops.</li>
-<li><strong>School or managed laptops:</strong> Browser-based processing eliminates desktop installs on <a href="https://freeaiclipper.com/ai-clipper-for-chromebook">Chromebooks and lightweight laptops</a>.</li>
-<li><strong>Comparing alternatives:</strong> See the side-by-side <a href="https://freeaiclipper.com/opus-clip-alternative">Opus Clip alternative comparison</a> or inspect our open <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark">GitHub benchmark data and MIT FFmpeg script</a> to run local comparisons yourself.</li>
+<li><strong>ClipReap (<a href="https://freeaiclipper.com/">free AI clipper</a>):</strong> Browser-based clipper at freeaiclipper.com with no sign-up required to preview 1 video per day up to 15 minutes per device. Sign in to download 1 clip you pick from each video for free in 720p (moving ClipReap watermark + 1.5-second end card, kept 7 days in My clips; new accounts include 15 free minutes once). Defaults to full-frame Title Bar across 7 vertical layouts (Title bar, Blur fill, Crop, Two speakers, Slides + speaker, Facecam split, Facecam + full game), supports YouTube, Twitch VODs, and uploads up to 4 GB / 4 hours. Paid minutes unlock 1080p with no watermark and 90-day storage via non-expiring one-time packs starting at <strong>$4.99 for 60 minutes</strong> or <strong>$9.90 for 180 minutes</strong>, or subscriptions from $19/month (480 min) and <strong>$132/year (5,760 min = $1.38/hour)</strong>, backed by a 14-day refund minus used minutes.</li>
+<li><strong>Opus Clip:</strong> Mature agency and multi-seat suite with AI B-roll, brand templates, and social scheduling. Free tier offers 60 credits/month (1 credit = 1 source minute) with mandatory sign-up, watermark, no editor access, and 3-day clip expiration. Paid tiers are subscription-only (Starter from $15/month; Pro from ~$29/month, ~$2.90/hour on annual billing). Default active-speaker crop frequently needs manual overrides on slide decks or gaming HUDs.</li>
+<li><strong>Vizard.ai:</strong> Free plan provides 60 credits/month (1 GB / 60 min upload cap), 720p export with a corner watermark, and 3-day workspace storage; saving requires an account. Paid Creator starts around $29/month ($14.50/month billed annually at $174/year) with Business at $39/month ($19.50/month annually) to remove the watermark and unlock 4K exports.</li>
+<li><strong>Klap:</strong> Offers a 1-video preview trial without a credit card, but free users cannot download or publish clips without upgrading. Paid plans are subscription-only: Basic at $29/month ($14.50/month billed yearly at $174) for 100 clips/month, Pro at $59/month ($29.50/month yearly at $354) for 300 clips/month, and Pro+ at $189/month ($94.50/month yearly at $1,134) for 1,000 clips/month.</li>
+<li><strong>Choppity:</strong> Transcript-driven editor requiring sign-up upfront. Free tier provides limited monthly analysis (~45–60 minutes) with short 3-day project retention, watermarks, and locked or restricted MP4 downloads. Paid plans are subscription-only starting around $24/month ($16.80/month billed annually, ~$8.00/hour effective rate).</li>
+<li><strong>OpenShorts:</strong> Available in two modes: a 100% free MIT self-hosted edition (run via Docker using your own AI API keys, zero watermark or minute meter) and OpenShorts Cloud (sign-up required; first video up to 30–60 minutes then 15–20 minutes/month free with watermark, lower export resolution, and 3-day retention). Entering 2027, OpenShorts Cloud paid plans start from $12/month (up from $10/month in early December 2026), with one-time top-up packs from ~$9 for 60 minutes when offered.</li>
 </ul>
+
+<h2>What Changed Heading Into 2027 Q1</h2>
+
+<ul>
+<li><strong>3-day free clip expiration is now the industry norm:</strong> Opus Clip, Vizard.ai, Choppity, and OpenShorts Cloud all expire free projects in 3 days. Creators who clip on Sunday and post through the week either download immediately or choose tools with 7-day free / 90-day paid retention.</li>
+<li><strong>One-time minute packs beat forced subscriptions for irregular uploaders:</strong> Four of the six tools (Opus Clip, Vizard.ai, Klap, Choppity) remain subscription-only ($15–$29/month monthly billing). For creators posting 2–4 long videos a month, non-expiring <a href="https://freeaiclipper.com/pay-as-you-go-ai-clipper">pay-as-you-go AI clipper</a> packs ($4.99 for 60 minutes or $9.90 for 180 minutes) eliminate wasted monthly rollover credits.</li>
+<li><strong>Layout specialization over single-mode auto-crop:</strong> Dedicated layouts such as Facecam + full game, Slides + speaker, and Two speakers remove the manual keyframe cleanup required by generic center-crop clippers.</li>
+</ul>
+
+<h2>Workflow Recommendations by Creator Type (2027)</h2>
+
+<p>Before paying for an annual SaaS contract or installing heavy desktop editors, test browser-based <a href="https://freeaiclipper.com/free-clipping-software">free clipping software</a> on your hardest widescreen footage:</p>
+
+<ul>
+<li><strong>YouTube educators and SaaS demos:</strong> Use a full-frame <a href="https://freeaiclipper.com/youtube-to-shorts">YouTube to Shorts AI clipper</a> so slides, UI walkthroughs, and terminal screens stay 100% legible on phones.</li>
+<li><strong>Twitch, Kick, and gaming streamers:</strong> Preserve HUD elements, minimaps, and corner cams with a dedicated <a href="https://freeaiclipper.com/twitch-clip-maker">Twitch clip maker</a> or our MIT <code>scripts/facecam_full_game.sh</code> FFmpeg recipe.</li>
+<li><strong>Podcasters and interview hosts:</strong> Keep both hosts visible during cross-talk using a <a href="https://freeaiclipper.com/podcast-clip-maker">podcast clip maker</a> with stacked dual-host or full-frame layouts instead of jumpy single-face crops.</li>
+<li><strong>School, work, or low-RAM laptops:</strong> Cloud browser processing eliminates local FFmpeg installs on <a href="https://freeaiclipper.com/ai-clipper-for-chromebook">Chromebooks and lightweight laptops</a>.</li>
+<li><strong>Comparing alternatives and limits:</strong> Review the side-by-side <a href="https://freeaiclipper.com/opus-clip-alternative">free Opus Clip alternative comparison</a>, check <a href="https://freeaiclipper.com/free-ai-clipper-limits">free AI clipper limits compared</a>, or clone our <a href="https://github.com/xxrenzhe/ai-video-clipper-benchmark">GitHub benchmark dataset and 5 MIT FFmpeg scripts</a> to run local renders yourself.</li>
+</ul>
+
+<h2>ClipReap at a Glance (Verified December 30, 2026)</h2>
+
+<p>ClipReap is the free AI clipper at <a href="https://freeaiclipper.com/">freeaiclipper.com</a> (clipreap.com redirects there): paste a long video, get short vertical clips with captions. Guests can clip and preview one video a day, up to 15 minutes per device, with no sign-up required; sign in to download one clip you pick per video for free in 720p with a moving ClipReap watermark and a 1.5-second end card (guest results reopen for 24 hours; signed-in free clips stay in My clips for 7 days). New accounts include 15 free minutes once, counting minutes clipped as a guest. Paid one-time packs start at $4.99 for 60 minutes ($9.90 for 180 minutes) and never expire, alongside monthly ($19/mo) and yearly ($132/yr) plans; paid clips export in 1080p with no watermark and are kept 90 days. Any payment can be refunded within 14 days, minus minutes used.</p>
 
 <h2>Key Takeaway</h2>
 
-<p>Before subscribing to any video clipping platform, paste one slide-heavy or multi-speaker video into two different layout paradigms and judge the output muted on a phone screen. Preserving 100% of your 16:9 visual context while placing clean captions outside the content area consistently outperforms flashy templates that crop away the story.</p>
+<p>Before subscribing to any AI video clipper in 2027, paste one slide-heavy lecture, dual-host podcast, or HUD-heavy gameplay VOD into two different framing paradigms and watch the result muted on a phone screen. Preserving 100% of your 16:9 visual context with safe-zone captions consistently outperforms generic auto-crop tools that throw away two-thirds of the frame.</p>
 </article>
 </body>
 </html>

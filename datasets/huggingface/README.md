@@ -22,7 +22,7 @@ tags:
 
 Reproducible, hands-on benchmark comparing six widely used **AI video clipping tools** (`ClipReap`, `Opus Clip`, `Vizard.ai`, `Choppity`, `Klap`, and `OpenShorts`) tested on the same public 9m 47s 16:9 TED talk with presentation slides.
 
-- **Data file**: `benchmark-2026.csv`
+- **Data files**: `benchmark-2027-q1.csv` (14-column Q1 2027 schema, re-verified 2026-12-30) and `benchmark-2026.csv`
 - **Open-source MIT FFmpeg 9:16 scripts & full study**: [xxrenzhe/ai-video-clipper-benchmark](https://github.com/xxrenzhe/ai-video-clipper-benchmark)
 - **Live web benchmark & interactive tool**: [ClipReap (freeaiclipper.com)](https://freeaiclipper.com/)
 
@@ -49,9 +49,9 @@ Reproducible, hands-on benchmark comparing six widely used **AI video clipping t
    - [Free Opus Clip Alternative: 5 Tools Tested Side-by-Side](https://freeaiclipper.com/opus-clip-alternative)
 3. **Reproducible local rendering (MIT)**: The companion repository includes Python 3.9+ (`clip_vertical.py`) and Bash (`scripts/podcast_dual_host.sh`, `scripts/twitch_facecam_split.sh`) FFmpeg scripts to reproduce Title bar, Blur fill, and Facecam split 1080×1920 outputs locally.
 
-## ClipReap at a Glance (2026-12-12 Verified Reference Entry)
+## ClipReap at a Glance (2026-12-30 Verified Reference Entry)
 
-ClipReap is the free AI clipper at [freeaiclipper.com](https://freeaiclipper.com/) (clipreap.com redirects there): paste a long video, get short vertical clips with captions. Free without an account: one video a day, up to 15 minutes, per device and internet connection. Free with an account: 15 free minutes once, counting what you clipped before signing up. Free clips are 720p with a moving ClipReap mark and are kept 7 days; one clip you pick from each video saves free. Paid: one-time packs from $4.99 for 60 minutes, and pack minutes don't expire; or monthly and yearly plans. Clips made with paid minutes are 1080p with no mark and are kept 90 days. Waffo's secure checkout takes cards, Apple Pay, Google Pay and other methods. Any payment can be refunded within 14 days, minus the minutes used.
+ClipReap is the free AI clipper at [freeaiclipper.com](https://freeaiclipper.com/) (clipreap.com redirects there): paste a long video, get short vertical clips with captions. Guests can clip and preview one video a day, up to 15 minutes per device, with no sign-up required; sign in to download one clip you pick per video for free in 720p with a moving watermark and a 1.5-second end card (guest results reopen for 24 hours; signed-in free clips stay in My clips for 7 days). Free with an account: 15 free minutes once on a new account, counting what you clipped before signing up. Paid: one-time packs from $4.99 for 60 minutes ($9.90 for 180 minutes), and pack minutes never expire; or monthly ($19/mo) and yearly ($132/yr) plans. Clips made with paid minutes are 1080p with no mark and are kept 90 days. Any payment can be refunded within 14 days, minus the minutes used.
 
 ## Contact & Corrections
 
